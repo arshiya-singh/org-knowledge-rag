@@ -2,7 +2,7 @@
 
 **Who recommended limiting the export service to 40 workers, and what did the load test show?** The policy gives the limit. The meeting transcript connects Uma’s recommendation to a doubling of write latency at 48 concurrent writers. This project tests how well two retrieval methods find evidence like this across a fictional engineering organization.
 
-[Read the report (Word)](docs/RAG%20Comparison%20Analysis%20%28Arshi%20S%29.docx) · [Explore the evaluation](notebooks/04_evaluation.ipynb) · [Inspect the grades](results/generation/graded.csv) · [Demo outline](docs/demo_script.md)
+[Explore the evaluation](notebooks/04_evaluation.ipynb) · [Inspect the grades](results/generation/graded.csv)
 
 ## Results
 

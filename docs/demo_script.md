@@ -6,10 +6,12 @@
 |---|---|---|
 | 1 | [README](../README.md) | Title and opening question |
 | 2 | [Interactive graph](../results/knowledge_graph.html) | Open locally in a browser. Practice hovering over a relationship to show its source. |
-| 3 | [01 · Knowledge graph](../notebooks/01_knowledge_graph.ipynb) | Section 2, output beginning `Navigation: Uma` |
-| 4 | [02 · Vector RAG](../notebooks/02_vector_rag.ipynb) | Section 3, five-row table beginning `Rank  Cosine` |
-| 5 | [03 · GraphRAG](../notebooks/03_graph_rag.ipynb) | Section 2, output beginning `18 candidates` |
-| 6 | [04 · Evaluation](../notebooks/04_evaluation.ipynb) | Section 4, summary table beginning `Method`, with the per-question results below it |
+| 3 | [01 · Knowledge graph](../notebooks/01_knowledge_graph.ipynb) | Block **[3]** · `Navigation: Uma` → `09:04 Uma` |
+| 4 | [02 · Vector RAG](../notebooks/02_vector_rag.ipynb) | Block **[4]** · `Rank  Cosine` → `Recall@5: 100%` |
+| 5 | [03 · GraphRAG](../notebooks/03_graph_rag.ipynb) | Block **[3]** · `18 candidates` → first two documents |
+| 6 | [04 · Evaluation](../notebooks/04_evaluation.ipynb) | Blocks **[5]** and **[6]** · `Answer points` → Q3 and Q4 rows |
+
+Point to the **output below the code**. If GitHub hides the block numbers, use ⌘F to find the quoted text.
 
 ## 0:00–0:30 · Introduce Project 3 and your use case
 
@@ -25,9 +27,9 @@
 
 **Do:** Switch to the interactive graph. Show the whole network, then hover over one relationship long enough for its source ID to appear.
 
-**Say:** “I started with 25 sources, including wiki pages, code, meeting transcripts and an incident report. The graph connects 70 entities through 106 relationships. Each relationship points back to a source, so I can check the claim.”
+**Say:** “I created 25 mocked sources, including wiki pages, code, meeting transcripts and an incident report. The graph connects 70 entities through 106 relationships. Each relationship points back to a source, so I can check the claim.”
 
-**Do:** Switch to Notebook 01. Follow `Uma → 40-worker limit → Forge` with the cursor. Then point to Uma’s quote below the path.
+**Do:** Switch to Notebook 01, **block [3]** (`path = nx.shortest_path`). Follow `Uma → 40-worker limit → Forge` with the cursor. Then point to Uma’s quote below the path.
 
 **Say:** “Here’s the answer to my opening question. The policy tells me Forge has a cap. The meeting tells me Uma recommended it. The test stayed flat through 40 concurrent writers, but at 48, write latency doubled. That’s a reason to investigate storage before adding workers.”
 
@@ -35,7 +37,7 @@
 
 ## 1:20–2:05 · Show vector search on an incident
 
-**Do:** Switch to Notebook 02. Keep the five ranked documents visible.
+**Do:** Switch to Notebook 02, **block [4]** (`retrieve = vector_retriever`). Keep the five ranked documents visible.
 
 **Say:** “Now I’ll give both systems the same incident question: Which services directly depend on object storage, and how did the June slowdown affect customers?”
 
@@ -49,7 +51,7 @@
 
 ## 2:05–2:55 · Trace the same question through GraphRAG
 
-**Do:** Switch to Notebook 03. Point to `18 candidates → 5 retrieved sources`, then the first two `DEPENDS_ON` lines.
+**Do:** Switch to Notebook 03, **block [3]** (`hits = result["hits"]`). Point to `18 candidates → 5 retrieved sources`, then the first two `DEPENDS_ON` lines.
 
 **Say:** “GraphRAG starts with matching entities, like object storage and the June slowdown. LangGraph coordinates the steps, and NetworkX follows relationships up to two hops away. That gives me 18 candidate documents, which I rank down to five.”
 
@@ -61,7 +63,7 @@
 
 ## 2:55–3:55 · Compare all ten questions
 
-**Do:** Switch to Notebook 04, section 4. Point to the recall column first. Pause before moving to answer points.
+**Do:** Switch to Notebook 04, **block [5]** (`from src.benchmark import metrics`). Point to the recall column first. Pause before moving to answer points.
 
 **Say:** “I repeated this comparison across ten questions. Both systems used the same documents and could return up to five sources. I passed those sources to the same local Gemma model with the same prompt and temperature.”
 
@@ -71,13 +73,13 @@
 
 **Say:** “But when I graded the answers, the order reversed. I gave each answer up to two points for correctness, completeness and support from the sources. GraphRAG earned 17 out of 20. Vector RAG earned 15.”
 
-**Do:** Scroll to the per-question table and point to the totals underneath.
+**Do:** Scroll to **block [6]** (`def winner`). Point to `Higher recall` and `Higher grade` below the table.
 
 **Say:** “Graph answers scored higher four times, vector answers twice, and four pairs tied. So where did the difference come from?”
 
 ## 3:55–4:35 · Explain one win for each method
 
-**Do:** Point to Q3 and Q4 in the table. Scroll to the examples in section 5 if the text is easier to show.
+**Do:** Stay in Notebook 04, **block [6]**. Point to rows **3** and **4**, both labeled `Semantic`.
 
 **Say:** “Question three asked how the team stops retries from overwhelming storage. Vector search found the actual retry policy, so the answer gave the delay limits: one, two and four seconds. Graph search missed that policy.”
 

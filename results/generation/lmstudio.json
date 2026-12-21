@@ -1,0 +1,2038 @@
+[
+  {
+    "id": 1,
+    "category": "Fact",
+    "question": "What is the maximum number of Forge workers?",
+    "reference": "40 workers.",
+    "relevant": [
+      "wiki/compute",
+      "meeting/compute",
+      "adr/capacity",
+      "code/compute",
+      "meeting/upload_retries"
+    ],
+    "method": "graph",
+    "precision_at_5": 0.8,
+    "recall_at_5": 0.8,
+    "reciprocal_rank": 1.0,
+    "retrieval_ms": 2.99,
+    "hits": [
+      {
+        "id": "meeting/compute",
+        "score": 6.0,
+        "trace": [
+          {
+            "edge": "Cole --AGREED_TO--> 40-worker limit",
+            "path": [
+              "40-worker limit",
+              "Cole"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Cole --APPROVED--> 40-worker limit",
+            "path": [
+              "40-worker limit",
+              "Cole"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "40-worker limit --JUSTIFIED_BY--> Storage load test",
+            "path": [
+              "40-worker limit",
+              "Storage load test"
+            ],
+            "score": 2.0
+          }
+        ]
+      },
+      {
+        "id": "org/ownership",
+        "score": 6.0,
+        "trace": [
+          {
+            "edge": "Forge --OWNED_BY--> Compute team",
+            "path": [
+              "Forge",
+              "Compute team"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Forge --PART_OF--> Northstar Export",
+            "path": [
+              "Forge",
+              "Northstar Export"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Forge --DEPENDS_ON--> Object storage",
+            "path": [
+              "Forge",
+              "Object storage"
+            ],
+            "score": 2.0
+          }
+        ]
+      },
+      {
+        "id": "wiki/compute",
+        "score": 5.0,
+        "trace": [
+          {
+            "edge": "Forge --LIMITED_BY--> 40-worker limit",
+            "path": [
+              "Forge",
+              "40-worker limit"
+            ],
+            "score": 3.0
+          },
+          {
+            "edge": "Forge --SCALES_ON--> Queue sizing",
+            "path": [
+              "Forge",
+              "Queue sizing"
+            ],
+            "score": 2.0
+          }
+        ]
+      },
+      {
+        "id": "adr/capacity",
+        "score": 3.5,
+        "trace": [
+          {
+            "edge": "Forge --LIMITED_BY--> 40-worker limit",
+            "path": [
+              "Forge",
+              "40-worker limit"
+            ],
+            "score": 3.0
+          },
+          {
+            "edge": "Storage load test --MEASURED--> Write latency",
+            "path": [
+              "40-worker limit",
+              "Storage load test",
+              "Write latency"
+            ],
+            "score": 0.5
+          }
+        ]
+      },
+      {
+        "id": "meeting/upload_retries",
+        "score": 3.0,
+        "trace": [
+          {
+            "edge": "Cole --DISCUSSED--> 40-worker limit",
+            "path": [
+              "40-worker limit",
+              "Cole"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Uma --IDENTIFIED--> Write bottleneck",
+            "path": [
+              "40-worker limit",
+              "Uma",
+              "Write bottleneck"
+            ],
+            "score": 0.5
+          },
+          {
+            "edge": "Uma --REPORTED--> Write latency recovery",
+            "path": [
+              "40-worker limit",
+              "Uma",
+              "Write latency recovery"
+            ],
+            "score": 0.5
+          }
+        ]
+      }
+    ],
+    "answer": "The current maximum desired count for Forge workers is 40 [wiki/compute]. This limit was adopted after testing, as the storage load test showed that write latency doubled at 48 concurrent writers [adr/capacity].",
+    "provider": "lmstudio",
+    "model": "google/gemma-4-e4b"
+  },
+  {
+    "id": 1,
+    "category": "Fact",
+    "question": "What is the maximum number of Forge workers?",
+    "reference": "40 workers.",
+    "relevant": [
+      "wiki/compute",
+      "meeting/compute",
+      "adr/capacity",
+      "code/compute",
+      "meeting/upload_retries"
+    ],
+    "method": "vector",
+    "precision_at_5": 0.6,
+    "recall_at_5": 0.6,
+    "reciprocal_rank": 1.0,
+    "retrieval_ms": 14.27,
+    "hits": [
+      {
+        "id": "code/compute",
+        "distance_squared": 0.8896178007125854
+      },
+      {
+        "id": "wiki/compute",
+        "distance_squared": 1.0073025226593018
+      },
+      {
+        "id": "adr/capacity",
+        "distance_squared": 1.0770783424377441
+      },
+      {
+        "id": "wiki/api_scaling",
+        "distance_squared": 1.1861220598220825
+      },
+      {
+        "id": "postmortem/uploads",
+        "distance_squared": 1.2852891683578491
+      }
+    ],
+    "answer": "The maximum desired count for Forge workers is 40 [wiki/compute, code/compute]. This limit was retained because storage load tests showed that write latency doubled at 48 concurrent writers [adr/capacity].",
+    "provider": "lmstudio",
+    "model": "google/gemma-4-e4b"
+  },
+  {
+    "id": 2,
+    "category": "Fact",
+    "question": "How long are completed archives retained before becoming eligible for deletion?",
+    "reference": "30 days from upload; cleanup runs at 02:00 UTC.",
+    "relevant": [
+      "wiki/storage",
+      "code/storage",
+      "meeting/storage"
+    ],
+    "method": "graph",
+    "precision_at_5": 0.6,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "retrieval_ms": 3.89,
+    "hits": [
+      {
+        "id": "code/storage",
+        "score": 4.0,
+        "trace": [
+          {
+            "edge": "Archive retention --IMPLEMENTED_BY--> eligible_for_deletion",
+            "path": [
+              "eligible_for_deletion",
+              "Archive retention"
+            ],
+            "score": 4.0
+          }
+        ]
+      },
+      {
+        "id": "meeting/storage",
+        "score": 4.0,
+        "trace": [
+          {
+            "edge": "Uma --RECOMMENDED--> Archive retention",
+            "path": [
+              "Archive retention",
+              "Uma"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Uma --PROPOSED--> Archive retention",
+            "path": [
+              "Archive retention",
+              "Uma"
+            ],
+            "score": 2.0
+          }
+        ]
+      },
+      {
+        "id": "wiki/storage",
+        "score": 2.0,
+        "trace": [
+          {
+            "edge": "Object storage --GOVERNED_BY--> Archive retention",
+            "path": [
+              "Archive retention",
+              "Object storage"
+            ],
+            "score": 2.0
+          }
+        ]
+      },
+      {
+        "id": "meeting/compute",
+        "score": 1.5,
+        "trace": [
+          {
+            "edge": "Uma --RECOMMENDED--> 40-worker limit",
+            "path": [
+              "Archive retention",
+              "Uma",
+              "40-worker limit"
+            ],
+            "score": 0.5
+          },
+          {
+            "edge": "Uma --PROPOSED--> 40-worker limit",
+            "path": [
+              "Archive retention",
+              "Uma",
+              "40-worker limit"
+            ],
+            "score": 0.5
+          },
+          {
+            "edge": "Uma --REPORTED--> Write latency",
+            "path": [
+              "Archive retention",
+              "Uma",
+              "Write latency"
+            ],
+            "score": 0.5
+          }
+        ]
+      },
+      {
+        "id": "meeting/upload_retries",
+        "score": 1.0,
+        "trace": [
+          {
+            "edge": "Uma --IDENTIFIED--> Write bottleneck",
+            "path": [
+              "Archive retention",
+              "Uma",
+              "Write bottleneck"
+            ],
+            "score": 0.5
+          },
+          {
+            "edge": "Uma --REPORTED--> Write latency recovery",
+            "path": [
+              "Archive retention",
+              "Uma",
+              "Write latency recovery"
+            ],
+            "score": 0.5
+          }
+        ]
+      }
+    ],
+    "answer": "Completed archives become eligible for deletion 30 days after upload, measured in UTC [wiki/storage].\n\n*   The retention period is defined as 30 days [code/storage].\n*   A nightly cleanup job runs at 02:00 UTC [wiki/storage].\n*   The API stops issuing links at the eligibility boundary [wiki/storage].",
+    "provider": "lmstudio",
+    "model": "google/gemma-4-e4b"
+  },
+  {
+    "id": 2,
+    "category": "Fact",
+    "question": "How long are completed archives retained before becoming eligible for deletion?",
+    "reference": "30 days from upload; cleanup runs at 02:00 UTC.",
+    "relevant": [
+      "wiki/storage",
+      "code/storage",
+      "meeting/storage"
+    ],
+    "method": "vector",
+    "precision_at_5": 0.6,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "retrieval_ms": 1.38,
+    "hits": [
+      {
+        "id": "meeting/storage",
+        "distance_squared": 0.7115744352340698
+      },
+      {
+        "id": "wiki/storage",
+        "distance_squared": 0.8115493655204773
+      },
+      {
+        "id": "code/storage",
+        "distance_squared": 0.9059121012687683
+      },
+      {
+        "id": "wiki/upload_retries",
+        "distance_squared": 1.2141739130020142
+      },
+      {
+        "id": "postmortem/uploads",
+        "distance_squared": 1.424112319946289
+      }
+    ],
+    "answer": "Completed archives become eligible for deletion 30 days after upload, measured in UTC [wiki/storage]. This retention period is also reflected in the code base as `RETENTION = timedelta(days=30)` [code/storage].",
+    "provider": "lmstudio",
+    "model": "google/gemma-4-e4b"
+  },
+  {
+    "id": 3,
+    "category": "Semantic",
+    "question": "How does Northstar prevent repeat attempts from overwhelming storage?",
+    "reference": "Randomize delays with increasing caps of 1, 2 and 4 seconds and stop after four total attempts.",
+    "relevant": [
+      "wiki/upload_retries",
+      "code/upload_retries",
+      "meeting/upload_retries",
+      "postmortem/uploads"
+    ],
+    "method": "graph",
+    "precision_at_5": 0.2,
+    "recall_at_5": 0.25,
+    "reciprocal_rank": 0.5,
+    "retrieval_ms": 4.49,
+    "hits": [
+      {
+        "id": "org/ownership",
+        "score": 6.0,
+        "trace": [
+          {
+            "edge": "Download service --DEPENDS_ON--> Object storage",
+            "path": [
+              "Object storage",
+              "Download service"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Forge --DEPENDS_ON--> Object storage",
+            "path": [
+              "Object storage",
+              "Forge"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Download service --PART_OF--> Northstar Export",
+            "path": [
+              "Northstar Export",
+              "Download service"
+            ],
+            "score": 2.0
+          }
+        ]
+      },
+      {
+        "id": "postmortem/uploads",
+        "score": 4.5,
+        "trace": [
+          {
+            "edge": "June slowdown --AFFECTED--> Object storage",
+            "path": [
+              "Object storage",
+              "June slowdown"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Mira --PROPOSED--> Four-attempt limit",
+            "path": [
+              "Four-attempt limit",
+              "Mira"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Uma --DOCUMENTED--> Write bottleneck",
+            "path": [
+              "Storage team",
+              "Uma",
+              "Write bottleneck"
+            ],
+            "score": 0.5
+          }
+        ]
+      },
+      {
+        "id": "wiki/reliability",
+        "score": 4.5,
+        "trace": [
+          {
+            "edge": "Northstar Export --TRACKS--> API availability",
+            "path": [
+              "Northstar Export",
+              "API availability"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Northstar Export --TRACKS--> Export completion",
+            "path": [
+              "Northstar Export",
+              "Export completion"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Release policy --DEPENDS_ON--> API availability",
+            "path": [
+              "Northstar Export",
+              "API availability",
+              "Release policy"
+            ],
+            "score": 0.5
+          }
+        ]
+      },
+      {
+        "id": "adr/capacity",
+        "score": 3.0,
+        "trace": [
+          {
+            "edge": "Storage load test --MEASURED--> Write latency",
+            "path": [
+              "Storage load test",
+              "Write latency"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Forge --LIMITED_BY--> 40-worker limit",
+            "path": [
+              "Object storage",
+              "Forge",
+              "40-worker limit"
+            ],
+            "score": 0.5
+          },
+          {
+            "edge": "Export API --LIMITED_BY--> 32-replica ceiling",
+            "path": [
+              "Northstar Export",
+              "Export API",
+              "32-replica ceiling"
+            ],
+            "score": 0.5
+          }
+        ]
+      },
+      {
+        "id": "meeting/compute",
+        "score": 3.0,
+        "trace": [
+          {
+            "edge": "40-worker limit --JUSTIFIED_BY--> Storage load test",
+            "path": [
+              "Storage load test",
+              "40-worker limit"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Uma --RECOMMENDED--> 40-worker limit",
+            "path": [
+              "Storage team",
+              "Uma",
+              "40-worker limit"
+            ],
+            "score": 0.5
+          },
+          {
+            "edge": "Uma --PROPOSED--> 40-worker limit",
+            "path": [
+              "Storage team",
+              "Uma",
+              "40-worker limit"
+            ],
+            "score": 0.5
+          }
+        ]
+      }
+    ],
+    "answer": "Northstar employs several measures related to scaling and retry behavior:\n\n**Adopted Limits:**\n*   The Forge service has a retained 40-worker limit [adr/capacity, meeting/compute]. This cap was established because load tests showed that write latency doubled when reaching 48 concurrent writers [adr/capacity, meeting/compute].\n\n**Proposed Solutions (Post-Incident):**\n*   Following the June 10 incident, Mira proposed implementing randomized retry delays and a four-attempt limit [postmortem/uploads].",
+    "provider": "lmstudio",
+    "model": "google/gemma-4-e4b"
+  },
+  {
+    "id": 3,
+    "category": "Semantic",
+    "question": "How does Northstar prevent repeat attempts from overwhelming storage?",
+    "reference": "Randomize delays with increasing caps of 1, 2 and 4 seconds and stop after four total attempts.",
+    "relevant": [
+      "wiki/upload_retries",
+      "code/upload_retries",
+      "meeting/upload_retries",
+      "postmortem/uploads"
+    ],
+    "method": "vector",
+    "precision_at_5": 0.6,
+    "recall_at_5": 0.75,
+    "reciprocal_rank": 1.0,
+    "retrieval_ms": 2.2,
+    "hits": [
+      {
+        "id": "wiki/upload_retries",
+        "distance_squared": 1.105416178703308
+      },
+      {
+        "id": "wiki/reliability",
+        "distance_squared": 1.1112208366394043
+      },
+      {
+        "id": "postmortem/uploads",
+        "distance_squared": 1.1211662292480469
+      },
+      {
+        "id": "wiki/storage",
+        "distance_squared": 1.2089619636535645
+      },
+      {
+        "id": "meeting/upload_retries",
+        "distance_squared": 1.2301981449127197
+      }
+    ],
+    "answer": "Northstar employs several mechanisms to manage and prevent repeat attempts from overwhelming storage:\n\n*   **Randomized Delay:** After the first three failed attempts, a random delay is chosen (ranging from zero up to 1, 2, or 4 seconds depending on the attempt number) to spread retries across workers [wiki/upload_retries]. This was adopted following the June 10 incident where synchronized two-second retries amplified write slowdown [postmortem/uploads, meeting/upload_retries].\n*   **Attempt Limit:** Each job is subject to a maximum of four attempts [wiki/upload_retries].\n*   **Checksum Verification:** After a timeout, the worker checks whether the expected checksum is already present before resending bytes; if it matches, success is recorded [wiki/upload_retries].\n*   **Worker Ceiling:** The team rejected raising the Forge worker ceiling during slowdowns because additional writers would have amplified retry traffic [postmortem/uploads].",
+    "provider": "lmstudio",
+    "model": "google/gemma-4-e4b"
+  },
+  {
+    "id": 4,
+    "category": "Semantic",
+    "question": "How do we measure whether customers get their reports on time?",
+    "reference": "At least 99% of accepted jobs must produce a downloadable archive within ten minutes, measured by deadline over 30 days.",
+    "relevant": [
+      "wiki/reliability",
+      "meeting/reliability"
+    ],
+    "method": "graph",
+    "precision_at_5": 0.4,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 0.3333333333333333,
+    "retrieval_ms": 3.57,
+    "hits": [
+      {
+        "id": "meeting/authorization",
+        "score": 4.0,
+        "trace": [
+          {
+            "edge": "Priya --REPORTED--> Reports may include customer-level activity absent from the invoice",
+            "path": [
+              "Reports may include customer-level activity absent from the invoice",
+              "Priya"
+            ],
+            "score": 3.0
+          },
+          {
+            "edge": "Priya --PROPOSED--> Asking the project owner for Reef reader access",
+            "path": [
+              "Reports may include customer-level activity absent from the invoice",
+              "Priya",
+              "Asking the project owner for Reef reader access"
+            ],
+            "score": 0.5
+          },
+          {
+            "edge": "Priya --EXPLAINED--> Project roles",
+            "path": [
+              "Reports may include customer-level activity absent from the invoice",
+              "Priya",
+              "Project roles"
+            ],
+            "score": 0.5
+          }
+        ]
+      },
+      {
+        "id": "postmortem/uploads",
+        "score": 3.0,
+        "trace": [
+          {
+            "edge": "June slowdown --DELAYED--> Report delivery",
+            "path": [
+              "Report delivery",
+              "June slowdown"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "June slowdown --AFFECTED--> Object storage",
+            "path": [
+              "Report delivery",
+              "June slowdown",
+              "Object storage"
+            ],
+            "score": 0.5
+          },
+          {
+            "edge": "June slowdown --MOTIVATED--> Retry strategy",
+            "path": [
+              "Report delivery",
+              "June slowdown",
+              "Retry strategy"
+            ],
+            "score": 0.5
+          }
+        ]
+      },
+      {
+        "id": "wiki/reliability",
+        "score": 3.0,
+        "trace": [
+          {
+            "edge": "Report delivery --MEASURED_BY--> Export completion",
+            "path": [
+              "Report delivery",
+              "Export completion"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Northstar Export --TRACKS--> Export completion",
+            "path": [
+              "Report delivery",
+              "Export completion",
+              "Northstar Export"
+            ],
+            "score": 0.5
+          },
+          {
+            "edge": "Release policy --DEPENDS_ON--> Export completion",
+            "path": [
+              "Report delivery",
+              "Export completion",
+              "Release policy"
+            ],
+            "score": 0.5
+          }
+        ]
+      },
+      {
+        "id": "meeting/reliability",
+        "score": 1.0,
+        "trace": [
+          {
+            "edge": "Completion budget overrun --AFFECTED--> Export completion",
+            "path": [
+              "Report delivery",
+              "Export completion",
+              "Completion budget overrun"
+            ],
+            "score": 0.5
+          },
+          {
+            "edge": "Uma --REPORTED--> Export completion",
+            "path": [
+              "Report delivery",
+              "Export completion",
+              "Uma"
+            ],
+            "score": 0.5
+          }
+        ]
+      },
+      {
+        "id": "meeting/upload_retries",
+        "score": 1.0,
+        "trace": [
+          {
+            "edge": "Export completion tracking --TRACKS--> Export completion",
+            "path": [
+              "Report delivery",
+              "Export completion",
+              "Export completion tracking"
+            ],
+            "score": 0.5
+          },
+          {
+            "edge": "June slowdown --MOTIVATED--> Retry strategy",
+            "path": [
+              "Report delivery",
+              "June slowdown",
+              "Retry strategy"
+            ],
+            "score": 0.5
+          }
+        ]
+      }
+    ],
+    "answer": "The timeliness of report delivery is measured through the \"Export completion\" objective, which tracks customer outcomes over a rolling 30-day window [wiki/reliability].\n\nThe specific measurement is:\n*   At least 99% of accepted jobs must have a downloadable archive within ten minutes of acceptance [wiki/reliability].\n*   This metric applies to jobs whose deadline falls within the rolling window [wiki/reliability].\n*   The system counts each report ID once, regardless of retries. A job that finishes exactly at its deadline is considered successful; a late success counts as a miss [wiki/reliability].",
+    "provider": "lmstudio",
+    "model": "google/gemma-4-e4b"
+  },
+  {
+    "id": 4,
+    "category": "Semantic",
+    "question": "How do we measure whether customers get their reports on time?",
+    "reference": "At least 99% of accepted jobs must produce a downloadable archive within ten minutes, measured by deadline over 30 days.",
+    "relevant": [
+      "wiki/reliability",
+      "meeting/reliability"
+    ],
+    "method": "vector",
+    "precision_at_5": 0.2,
+    "recall_at_5": 0.5,
+    "reciprocal_rank": 1.0,
+    "retrieval_ms": 10.53,
+    "hits": [
+      {
+        "id": "wiki/reliability",
+        "distance_squared": 1.3763625621795654
+      },
+      {
+        "id": "meeting/storage",
+        "distance_squared": 1.3943681716918945
+      },
+      {
+        "id": "wiki/authorization",
+        "distance_squared": 1.4073209762573242
+      },
+      {
+        "id": "meeting/compute",
+        "distance_squared": 1.4344913959503174
+      },
+      {
+        "id": "code/storage",
+        "distance_squared": 1.4491896629333496
+      }
+    ],
+    "answer": "Report timeliness is measured using the \"Export completion\" objective:\n\n*   The system tracks whether at least 99% of accepted jobs have a downloadable archive within ten minutes of acceptance [wiki/reliability].\n*   The measurement counts jobs whose ten-minute deadline falls within the rolling window [wiki/reliability].\n*   A job that completes exactly at its deadline is counted as successful, while a late success counts as a miss [wiki/reliability].",
+    "provider": "lmstudio",
+    "model": "google/gemma-4-e4b"
+  },
+  {
+    "id": 5,
+    "category": "Decision",
+    "question": "Who recommended the Forge worker limit and what did the load test show?",
+    "reference": "Uma recommended 40. Write latency stayed flat through 40 and doubled at 48.",
+    "relevant": [
+      "meeting/compute",
+      "adr/capacity"
+    ],
+    "method": "graph",
+    "precision_at_5": 0.4,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "retrieval_ms": 7.94,
+    "hits": [
+      {
+        "id": "meeting/compute",
+        "score": 12.0,
+        "trace": [
+          {
+            "edge": "40-worker limit --JUSTIFIED_BY--> Storage load test",
+            "path": [
+              "40-worker limit",
+              "Storage load test"
+            ],
+            "score": 5.0
+          },
+          {
+            "edge": "Uma --RECOMMENDED--> 40-worker limit",
+            "path": [
+              "40-worker limit",
+              "Uma"
+            ],
+            "score": 4.0
+          },
+          {
+            "edge": "Cole --AGREED_TO--> 40-worker limit",
+            "path": [
+              "40-worker limit",
+              "Cole"
+            ],
+            "score": 3.0
+          }
+        ]
+      },
+      {
+        "id": "adr/capacity",
+        "score": 7.0,
+        "trace": [
+          {
+            "edge": "Forge --LIMITED_BY--> 40-worker limit",
+            "path": [
+              "40-worker limit",
+              "Forge"
+            ],
+            "score": 4.0
+          },
+          {
+            "edge": "Storage load test --MEASURED--> Write latency",
+            "path": [
+              "Storage load test",
+              "Write latency"
+            ],
+            "score": 3.0
+          }
+        ]
+      },
+      {
+        "id": "org/ownership",
+        "score": 6.0,
+        "trace": [
+          {
+            "edge": "Forge --OWNED_BY--> Compute team",
+            "path": [
+              "Forge",
+              "Compute team"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Forge --PART_OF--> Northstar Export",
+            "path": [
+              "Forge",
+              "Northstar Export"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Forge --DEPENDS_ON--> Object storage",
+            "path": [
+              "Forge",
+              "Object storage"
+            ],
+            "score": 2.0
+          }
+        ]
+      },
+      {
+        "id": "wiki/compute",
+        "score": 6.0,
+        "trace": [
+          {
+            "edge": "Forge --LIMITED_BY--> 40-worker limit",
+            "path": [
+              "40-worker limit",
+              "Forge"
+            ],
+            "score": 4.0
+          },
+          {
+            "edge": "Forge --SCALES_ON--> Queue sizing",
+            "path": [
+              "Forge",
+              "Queue sizing"
+            ],
+            "score": 2.0
+          }
+        ]
+      },
+      {
+        "id": "meeting/api_scaling",
+        "score": 4.0,
+        "trace": [
+          {
+            "edge": "Eli --COMMITTED_TO--> Arranging a shared database load test",
+            "path": [
+              "Arranging a shared database load test",
+              "Eli"
+            ],
+            "score": 3.0
+          },
+          {
+            "edge": "Cole --PARTICIPATED_IN--> API scaling review",
+            "path": [
+              "40-worker limit",
+              "Cole",
+              "API scaling review"
+            ],
+            "score": 0.5
+          },
+          {
+            "edge": "Eli --PARTICIPATED_IN--> API scaling review",
+            "path": [
+              "Arranging a shared database load test",
+              "Eli",
+              "API scaling review"
+            ],
+            "score": 0.5
+          }
+        ]
+      }
+    ],
+    "answer": "Uma suggested capping the workers at 40 [meeting/compute]. The upload test showed that the system stayed flat through 40 concurrent writers, but at 48, write latency doubled [meeting/compute]. This led to the retention of the 40-worker limit on Forge [adr/capacity].",
+    "provider": "lmstudio",
+    "model": "google/gemma-4-e4b"
+  },
+  {
+    "id": 5,
+    "category": "Decision",
+    "question": "Who recommended the Forge worker limit and what did the load test show?",
+    "reference": "Uma recommended 40. Write latency stayed flat through 40 and doubled at 48.",
+    "relevant": [
+      "meeting/compute",
+      "adr/capacity"
+    ],
+    "method": "vector",
+    "precision_at_5": 0.4,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "retrieval_ms": 10.84,
+    "hits": [
+      {
+        "id": "adr/capacity",
+        "distance_squared": 0.9307752847671509
+      },
+      {
+        "id": "code/compute",
+        "distance_squared": 1.0120729207992554
+      },
+      {
+        "id": "wiki/compute",
+        "distance_squared": 1.037813663482666
+      },
+      {
+        "id": "postmortem/uploads",
+        "distance_squared": 1.083040475845337
+      },
+      {
+        "id": "meeting/compute",
+        "distance_squared": 1.1595592498779297
+      }
+    ],
+    "answer": "Uma (Storage) recommended capping the limit at 40 [meeting/compute]. The load test showed that the system stayed flat through 40 concurrent writers, but at 48 concurrent writers, write latency doubled [meeting/compute, adr/capacity].",
+    "provider": "lmstudio",
+    "model": "google/gemma-4-e4b"
+  },
+  {
+    "id": 6,
+    "category": "People",
+    "question": "Who participated in the API scaling review and what constraints did they identify?",
+    "reference": "Mira: latency and burst behavior. Cole: compute quota of 50. Eli: catalog connections constrain the pool to 32 replicas.",
+    "relevant": [
+      "meeting/api_scaling",
+      "adr/capacity",
+      "wiki/api_scaling"
+    ],
+    "method": "graph",
+    "precision_at_5": 0.2,
+    "recall_at_5": 0.3333333333333333,
+    "reciprocal_rank": 1.0,
+    "retrieval_ms": 3.79,
+    "hits": [
+      {
+        "id": "meeting/api_scaling",
+        "score": 15.0,
+        "trace": [
+          {
+            "edge": "Cole --PARTICIPATED_IN--> API scaling review",
+            "path": [
+              "API scaling review",
+              "Cole"
+            ],
+            "score": 5.0
+          },
+          {
+            "edge": "Eli --PARTICIPATED_IN--> API scaling review",
+            "path": [
+              "API scaling review",
+              "Eli"
+            ],
+            "score": 5.0
+          },
+          {
+            "edge": "Mira --PARTICIPATED_IN--> API scaling review",
+            "path": [
+              "API scaling review",
+              "Mira"
+            ],
+            "score": 5.0
+          }
+        ]
+      },
+      {
+        "id": "org/ownership",
+        "score": 6.0,
+        "trace": [
+          {
+            "edge": "Download service --OWNED_BY--> API team",
+            "path": [
+              "API team",
+              "Download service"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Export API --OWNED_BY--> API team",
+            "path": [
+              "API team",
+              "Export API"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Export API --DEPENDS_ON--> Membership service",
+            "path": [
+              "Export API",
+              "Membership service"
+            ],
+            "score": 2.0
+          }
+        ]
+      },
+      {
+        "id": "wiki/reliability",
+        "score": 6.0,
+        "trace": [
+          {
+            "edge": "Export API --MEASURED_BY--> API availability",
+            "path": [
+              "Export API",
+              "API availability"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Release policy --DEPENDS_ON--> API availability",
+            "path": [
+              "API availability",
+              "Release policy"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Northstar Export --TRACKS--> API availability",
+            "path": [
+              "API availability",
+              "Northstar Export"
+            ],
+            "score": 2.0
+          }
+        ]
+      },
+      {
+        "id": "meeting/reliability",
+        "score": 3.0,
+        "trace": [
+          {
+            "edge": "Filter release --DISCUSSED_WITH--> API availability",
+            "path": [
+              "API availability",
+              "Filter release"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Cole --REPORTED--> Completion budget overrun",
+            "path": [
+              "API scaling review",
+              "Cole",
+              "Completion budget overrun"
+            ],
+            "score": 0.5
+          },
+          {
+            "edge": "Cole --POSTPONED--> Filter release",
+            "path": [
+              "API scaling review",
+              "Cole",
+              "Filter release"
+            ],
+            "score": 0.5
+          }
+        ]
+      },
+      {
+        "id": "meeting/upload_retries",
+        "score": 3.0,
+        "trace": [
+          {
+            "edge": "Export completion tracking --SEPARATES_FROM--> API availability",
+            "path": [
+              "API availability",
+              "Export completion tracking"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Cole --DISCUSSED--> 40-worker limit",
+            "path": [
+              "API scaling review",
+              "Cole",
+              "40-worker limit"
+            ],
+            "score": 0.5
+          },
+          {
+            "edge": "Eli --PROPOSED--> Export completion tracking",
+            "path": [
+              "API scaling review",
+              "Eli",
+              "Export completion tracking"
+            ],
+            "score": 0.5
+          }
+        ]
+      }
+    ],
+    "answer": "The participants in the API scaling review were Mira (Compute), Eli (API), and Cole (Operations) [meeting/api_scaling].\n\nThe constraints identified were:\n*   **Latency and Throughput:** At 80 requests per second per replica, p95 latency reached 530 milliseconds; at 60 requests per second, it remained under 250 milliseconds [meeting/api_scaling].\n*   **Connection Pool Limit:** Eli noted that beyond 32 replicas, there was a risk of starving the reporting service because each replica maintains a catalog connection pool [meeting/api_scaling].\n*   **Quota vs. Operational Limit:** Cole questioned why the scaling stopped at 32 when compute quota allowed for 50 [meeting/api_scaling].",
+    "provider": "lmstudio",
+    "model": "google/gemma-4-e4b"
+  },
+  {
+    "id": 6,
+    "category": "People",
+    "question": "Who participated in the API scaling review and what constraints did they identify?",
+    "reference": "Mira: latency and burst behavior. Cole: compute quota of 50. Eli: catalog connections constrain the pool to 32 replicas.",
+    "relevant": [
+      "meeting/api_scaling",
+      "adr/capacity",
+      "wiki/api_scaling"
+    ],
+    "method": "vector",
+    "precision_at_5": 0.6,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "retrieval_ms": 1.6,
+    "hits": [
+      {
+        "id": "adr/capacity",
+        "distance_squared": 0.9677351713180542
+      },
+      {
+        "id": "code/api_scaling",
+        "distance_squared": 1.3058139085769653
+      },
+      {
+        "id": "wiki/compute",
+        "distance_squared": 1.3152326345443726
+      },
+      {
+        "id": "wiki/api_scaling",
+        "distance_squared": 1.3204983472824097
+      },
+      {
+        "id": "meeting/api_scaling",
+        "distance_squared": 1.3332573175430298
+      }
+    ],
+    "answer": "The API scaling review involved Mira (Compute), Eli (API), and Cole (Operations) [meeting/api_scaling].\n\nThe constraints identified included:\n*   **Latency:** At 80 requests per second per replica, p95 latency reached 530 milliseconds; they decided to use 60 requests per second for planning [meeting/api_scaling].\n*   **Connection Pool:** Going beyond 32 replicas risks starving the reporting service of connections [meeting/api_scaling].\n*   **Scaling Window:** They agreed to use the highest rate observed in the last three minutes [meeting/api_scaling].",
+    "provider": "lmstudio",
+    "model": "google/gemma-4-e4b"
+  },
+  {
+    "id": 7,
+    "category": "Dependency",
+    "question": "Which services directly depend on object storage and how did the June slowdown affect customers?",
+    "reference": "Forge writes and the download service signs reads. New archives were delayed despite successful API requests.",
+    "relevant": [
+      "org/ownership",
+      "postmortem/uploads",
+      "meeting/upload_retries"
+    ],
+    "method": "graph",
+    "precision_at_5": 0.6,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "retrieval_ms": 6.54,
+    "hits": [
+      {
+        "id": "org/ownership",
+        "score": 12.0,
+        "trace": [
+          {
+            "edge": "Download service --DEPENDS_ON--> Object storage",
+            "path": [
+              "Object storage",
+              "Download service"
+            ],
+            "score": 5.0
+          },
+          {
+            "edge": "Forge --DEPENDS_ON--> Object storage",
+            "path": [
+              "Object storage",
+              "Forge"
+            ],
+            "score": 4.0
+          },
+          {
+            "edge": "Export API --DEPENDS_ON--> Membership service",
+            "path": [
+              "Membership service",
+              "Export API"
+            ],
+            "score": 3.0
+          }
+        ]
+      },
+      {
+        "id": "postmortem/uploads",
+        "score": 11.0,
+        "trace": [
+          {
+            "edge": "June slowdown --AFFECTED--> Object storage",
+            "path": [
+              "Object storage",
+              "June slowdown"
+            ],
+            "score": 5.0
+          },
+          {
+            "edge": "June slowdown --DELAYED--> Report delivery",
+            "path": [
+              "June slowdown",
+              "Report delivery"
+            ],
+            "score": 3.0
+          },
+          {
+            "edge": "Synchronized retries --AMPLIFIED--> June slowdown",
+            "path": [
+              "June slowdown",
+              "Synchronized retries"
+            ],
+            "score": 3.0
+          }
+        ]
+      },
+      {
+        "id": "org/directory",
+        "score": 4.5,
+        "trace": [
+          {
+            "edge": "Uma --SPECIALIZES_IN--> Object lifecycle",
+            "path": [
+              "Object lifecycle",
+              "Uma"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Uma --MEMBER_OF--> Storage team",
+            "path": [
+              "Storage team",
+              "Uma"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Eli --MEMBER_OF--> API team",
+            "path": [
+              "Download service",
+              "API team",
+              "Eli"
+            ],
+            "score": 0.5
+          }
+        ]
+      },
+      {
+        "id": "meeting/upload_retries",
+        "score": 4.0,
+        "trace": [
+          {
+            "edge": "June slowdown --MOTIVATED--> Retry strategy",
+            "path": [
+              "June slowdown",
+              "Retry strategy"
+            ],
+            "score": 3.0
+          },
+          {
+            "edge": "Uma --IDENTIFIED--> Write bottleneck",
+            "path": [
+              "Object lifecycle",
+              "Uma",
+              "Write bottleneck"
+            ],
+            "score": 0.5
+          },
+          {
+            "edge": "Uma --REPORTED--> Write latency recovery",
+            "path": [
+              "Object lifecycle",
+              "Uma",
+              "Write latency recovery"
+            ],
+            "score": 0.5
+          }
+        ]
+      },
+      {
+        "id": "wiki/storage",
+        "score": 3.0,
+        "trace": [
+          {
+            "edge": "Object storage --GOVERNED_BY--> Archive retention",
+            "path": [
+              "Object storage",
+              "Archive retention"
+            ],
+            "score": 3.0
+          }
+        ]
+      }
+    ],
+    "answer": "The services that directly depend on object storage are Forge and the Download service [org/ownership].\n\nDuring the June slowdown, object storage began returning 503s starting at 08:12 UTC [postmortem/uploads]. This write bottleneck caused customers to wait for newly generated files, even though the Export API continued accepting requests normally [postmortem/uploads].",
+    "provider": "lmstudio",
+    "model": "google/gemma-4-e4b"
+  },
+  {
+    "id": 7,
+    "category": "Dependency",
+    "question": "Which services directly depend on object storage and how did the June slowdown affect customers?",
+    "reference": "Forge writes and the download service signs reads. New archives were delayed despite successful API requests.",
+    "relevant": [
+      "org/ownership",
+      "postmortem/uploads",
+      "meeting/upload_retries"
+    ],
+    "method": "vector",
+    "precision_at_5": 0.6,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "retrieval_ms": 2.1,
+    "hits": [
+      {
+        "id": "meeting/upload_retries",
+        "distance_squared": 1.1545395851135254
+      },
+      {
+        "id": "postmortem/uploads",
+        "distance_squared": 1.2097325325012207
+      },
+      {
+        "id": "org/ownership",
+        "distance_squared": 1.3637267351150513
+      },
+      {
+        "id": "meeting/api_scaling",
+        "distance_squared": 1.40359628200531
+      },
+      {
+        "id": "meeting/compute",
+        "distance_squared": 1.4037442207336426
+      }
+    ],
+    "answer": "The services that directly depend on object storage are Forge and the Download service [org/ownership].\n\nDuring the June slowdown, which began when object storage returned 503s at 08:12 UTC, the bottleneck was in writes [postmortem/uploads]. This meant that while the Export API remained available and accepted requests normally, customers had to wait for newly generated files [meeting/upload_retries][postmortem/uploads].",
+    "provider": "lmstudio",
+    "model": "google/gemma-4-e4b"
+  },
+  {
+    "id": 8,
+    "category": "Cause",
+    "question": "What incident led to changes in retry strategy and who proposed the changes?",
+    "reference": "On June 10 synchronized retries amplified storage 503s. Mira proposed randomized waits and four attempts total.",
+    "relevant": [
+      "meeting/upload_retries",
+      "postmortem/uploads"
+    ],
+    "method": "graph",
+    "precision_at_5": 0.4,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 0.3333333333333333,
+    "retrieval_ms": 1.14,
+    "hits": [
+      {
+        "id": "wiki/upload_retries",
+        "score": 9.0,
+        "trace": [
+          {
+            "edge": "Forge --GOVERNED_BY--> Retry strategy",
+            "path": [
+              "Retry strategy",
+              "Forge"
+            ],
+            "score": 3.0
+          },
+          {
+            "edge": "Retry strategy --INCLUDES--> Four-attempt limit",
+            "path": [
+              "Retry strategy",
+              "Four-attempt limit"
+            ],
+            "score": 3.0
+          },
+          {
+            "edge": "Retry strategy --INCLUDES--> Randomized delays",
+            "path": [
+              "Retry strategy",
+              "Randomized delays"
+            ],
+            "score": 3.0
+          }
+        ]
+      },
+      {
+        "id": "org/directory",
+        "score": 4.5,
+        "trace": [
+          {
+            "edge": "Cole --SPECIALIZES_IN--> Incident command",
+            "path": [
+              "Incident command",
+              "Cole"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Theo --SPECIALIZES_IN--> Incident triage",
+            "path": [
+              "Incident triage",
+              "Theo"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Cole --MEMBER_OF--> Operations team",
+            "path": [
+              "Incident command",
+              "Cole",
+              "Operations team"
+            ],
+            "score": 0.5
+          }
+        ]
+      },
+      {
+        "id": "postmortem/uploads",
+        "score": 4.5,
+        "trace": [
+          {
+            "edge": "June slowdown --MOTIVATED--> Retry strategy",
+            "path": [
+              "Retry strategy",
+              "June slowdown"
+            ],
+            "score": 3.0
+          },
+          {
+            "edge": "Mira --PROPOSED--> Four-attempt limit",
+            "path": [
+              "Retry strategy",
+              "Four-attempt limit",
+              "Mira"
+            ],
+            "score": 1.0
+          },
+          {
+            "edge": "June slowdown --DELAYED--> Report delivery",
+            "path": [
+              "Retry strategy",
+              "June slowdown",
+              "Report delivery"
+            ],
+            "score": 0.5
+          }
+        ]
+      },
+      {
+        "id": "meeting/upload_retries",
+        "score": 4.0,
+        "trace": [
+          {
+            "edge": "June slowdown --MOTIVATED--> Retry strategy",
+            "path": [
+              "Retry strategy",
+              "June slowdown"
+            ],
+            "score": 3.0
+          },
+          {
+            "edge": "Mira --ANNOUNCED--> Four-attempt limit",
+            "path": [
+              "Retry strategy",
+              "Four-attempt limit",
+              "Mira"
+            ],
+            "score": 0.5
+          },
+          {
+            "edge": "Cole --DISCUSSED--> 40-worker limit",
+            "path": [
+              "Incident command",
+              "Cole",
+              "40-worker limit"
+            ],
+            "score": 0.5
+          }
+        ]
+      },
+      {
+        "id": "code/upload_retries",
+        "score": 3.0,
+        "trace": [
+          {
+            "edge": "Retry strategy --IMPLEMENTED_BY--> retry_delay",
+            "path": [
+              "Retry strategy",
+              "retry_delay"
+            ],
+            "score": 3.0
+          }
+        ]
+      }
+    ],
+    "answer": "The incident was a slowdown involving delayed archives on June 10, when object storage began returning 503s at 08:12 UTC [postmortem/uploads, meeting/upload_retries]. The problem was that Forge workers retried synchronously at two-second intervals, which amplified the write slowdown [postmortem/uploads, meeting/upload_retries].\n\nMira proposed the changes to randomize the wait and limit attempts to four total [postmortem/uploads, meeting/upload_retries].",
+    "provider": "lmstudio",
+    "model": "google/gemma-4-e4b"
+  },
+  {
+    "id": 8,
+    "category": "Cause",
+    "question": "What incident led to changes in retry strategy and who proposed the changes?",
+    "reference": "On June 10 synchronized retries amplified storage 503s. Mira proposed randomized waits and four attempts total.",
+    "relevant": [
+      "meeting/upload_retries",
+      "postmortem/uploads"
+    ],
+    "method": "vector",
+    "precision_at_5": 0.4,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 0.5,
+    "retrieval_ms": 1.69,
+    "hits": [
+      {
+        "id": "code/upload_retries",
+        "distance_squared": 1.149845838546753
+      },
+      {
+        "id": "postmortem/uploads",
+        "distance_squared": 1.3245227336883545
+      },
+      {
+        "id": "wiki/upload_retries",
+        "distance_squared": 1.3618181943893433
+      },
+      {
+        "id": "meeting/upload_retries",
+        "distance_squared": 1.4688407182693481
+      },
+      {
+        "id": "wiki/reliability",
+        "distance_squared": 1.5014352798461914
+      }
+    ],
+    "answer": "The incident involved object storage returning 503s starting at 08:12 UTC on June 10 [postmortem/uploads, meeting/upload_retries]. Forge workers retried together at two-second intervals, which amplified the write slowdown [postmortem/uploads, meeting/upload_retries].\n\nMira proposed the changes to implement randomized retry delays and a four-attempt limit [postmortem/uploads, meeting/upload_retries].",
+    "provider": "lmstudio",
+    "model": "google/gemma-4-e4b"
+  },
+  {
+    "id": 9,
+    "category": "Multi-hop",
+    "question": "Why was the filter release postponed despite the API meeting its availability objective?",
+    "reference": "API failures were 20/25 allowed. Completion missed 13 deadlines versus 12 allowed; exceeding either allowance blocks nonessential releases.",
+    "relevant": [
+      "meeting/reliability",
+      "wiki/reliability"
+    ],
+    "method": "graph",
+    "precision_at_5": 0.4,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "retrieval_ms": 3.67,
+    "hits": [
+      {
+        "id": "meeting/reliability",
+        "score": 12.0,
+        "trace": [
+          {
+            "edge": "Filter release --DISCUSSED_WITH--> API availability",
+            "path": [
+              "API availability",
+              "Filter release"
+            ],
+            "score": 5.0
+          },
+          {
+            "edge": "Cole --POSTPONED--> Filter release",
+            "path": [
+              "Filter release",
+              "Cole"
+            ],
+            "score": 4.0
+          },
+          {
+            "edge": "Filter release --BLOCKED_BY--> Completion budget overrun",
+            "path": [
+              "Filter release",
+              "Completion budget overrun"
+            ],
+            "score": 3.0
+          }
+        ]
+      },
+      {
+        "id": "wiki/reliability",
+        "score": 10.0,
+        "trace": [
+          {
+            "edge": "Release policy --DEPENDS_ON--> API availability",
+            "path": [
+              "API availability",
+              "Release policy"
+            ],
+            "score": 4.0
+          },
+          {
+            "edge": "Export API --MEASURED_BY--> API availability",
+            "path": [
+              "API availability",
+              "Export API"
+            ],
+            "score": 3.0
+          },
+          {
+            "edge": "Northstar Export --TRACKS--> API availability",
+            "path": [
+              "API availability",
+              "Northstar Export"
+            ],
+            "score": 3.0
+          }
+        ]
+      },
+      {
+        "id": "meeting/api_scaling",
+        "score": 6.0,
+        "trace": [
+          {
+            "edge": "Cole --PARTICIPATED_IN--> API scaling review",
+            "path": [
+              "API scaling review",
+              "Cole"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Eli --PARTICIPATED_IN--> API scaling review",
+            "path": [
+              "API scaling review",
+              "Eli"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "API scaling review --DISCUSSED--> 32-replica ceiling",
+            "path": [
+              "API scaling review",
+              "32-replica ceiling"
+            ],
+            "score": 2.0
+          }
+        ]
+      },
+      {
+        "id": "org/ownership",
+        "score": 6.0,
+        "trace": [
+          {
+            "edge": "Export API --OWNED_BY--> API team",
+            "path": [
+              "API team",
+              "Export API"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Export API --DEPENDS_ON--> Membership service",
+            "path": [
+              "Export API",
+              "Membership service"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Download service --OWNED_BY--> API team",
+            "path": [
+              "API team",
+              "Download service"
+            ],
+            "score": 2.0
+          }
+        ]
+      },
+      {
+        "id": "meeting/upload_retries",
+        "score": 4.0,
+        "trace": [
+          {
+            "edge": "Export completion tracking --SEPARATES_FROM--> API availability",
+            "path": [
+              "API availability",
+              "Export completion tracking"
+            ],
+            "score": 3.0
+          },
+          {
+            "edge": "Eli --PROPOSED--> Export completion tracking",
+            "path": [
+              "API availability",
+              "Export completion tracking",
+              "Eli"
+            ],
+            "score": 0.5
+          },
+          {
+            "edge": "Export completion tracking --TRACKS--> Export completion",
+            "path": [
+              "API availability",
+              "Export completion tracking",
+              "Export completion"
+            ],
+            "score": 0.5
+          }
+        ]
+      }
+    ],
+    "answer": "The filter release was postponed because, although the API availability objective may have been met, the Export completion objective had been missed [meeting/reliability].\n\nThe reliability objectives are:\n*   **API availability:** At least 99.9% of eligible API requests must succeed [wiki/reliability].\n*   **Export completion:** At least 99% of accepted jobs must have a downloadable archive within ten minutes of acceptance [wiki/reliability].\n\nOn the date of the meeting, 13 out of 1200 jobs missed their ten-minute deadlines [meeting/reliability]. Since the reliability policy requires freezing nonessential export releases if either objective exceeds its allowance, and the Export completion objective was missed, the filter release was put on hold [meeting/reliability].",
+    "provider": "lmstudio",
+    "model": "google/gemma-4-e4b"
+  },
+  {
+    "id": 9,
+    "category": "Multi-hop",
+    "question": "Why was the filter release postponed despite the API meeting its availability objective?",
+    "reference": "API failures were 20/25 allowed. Completion missed 13 deadlines versus 12 allowed; exceeding either allowance blocks nonessential releases.",
+    "relevant": [
+      "meeting/reliability",
+      "wiki/reliability"
+    ],
+    "method": "vector",
+    "precision_at_5": 0.4,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "retrieval_ms": 1.62,
+    "hits": [
+      {
+        "id": "meeting/reliability",
+        "distance_squared": 0.8250395655632019
+      },
+      {
+        "id": "meeting/storage",
+        "distance_squared": 1.2909257411956787
+      },
+      {
+        "id": "wiki/reliability",
+        "distance_squared": 1.3093061447143555
+      },
+      {
+        "id": "meeting/api_scaling",
+        "distance_squared": 1.3998486995697021
+      },
+      {
+        "id": "meeting/authentication",
+        "distance_squared": 1.4017447233200073
+      }
+    ],
+    "answer": "The filter release was held because the Export completion objective had not been met, despite the API availability being acceptable.\n\nDuring the measurement window:\n*   13 out of 1,200 jobs missed the ten-minute deadline for having a downloadable archive [meeting/reliability].\n*   The reliability objective allows for a maximum of 12 misses (99% success rate), and since the service had 13 misses, the release was put on hold [meeting/reliability].",
+    "provider": "lmstudio",
+    "model": "google/gemma-4-e4b"
+  },
+  {
+    "id": 10,
+    "category": "Multi-hop",
+    "question": "Which scaling and retry decisions were influenced by storage performance, and who contributed to them?",
+    "reference": "Uma recommended 40 writers and Cole agreed. During the slowdown Cole raised the question of more workers, Uma advised against it and Mira proposed randomized delays and a four-attempt limit.",
+    "relevant": [
+      "meeting/compute",
+      "meeting/upload_retries",
+      "postmortem/uploads",
+      "adr/capacity"
+    ],
+    "method": "graph",
+    "precision_at_5": 0.4,
+    "recall_at_5": 0.5,
+    "reciprocal_rank": 0.25,
+    "retrieval_ms": 5.66,
+    "hits": [
+      {
+        "id": "meeting/api_scaling",
+        "score": 6.0,
+        "trace": [
+          {
+            "edge": "API scaling review --DISCUSSED--> 32-replica ceiling",
+            "path": [
+              "API scaling review",
+              "32-replica ceiling"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Cole --PARTICIPATED_IN--> API scaling review",
+            "path": [
+              "API scaling review",
+              "Cole"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Eli --PARTICIPATED_IN--> API scaling review",
+            "path": [
+              "API scaling review",
+              "Eli"
+            ],
+            "score": 2.0
+          }
+        ]
+      },
+      {
+        "id": "wiki/upload_retries",
+        "score": 6.0,
+        "trace": [
+          {
+            "edge": "Forge --GOVERNED_BY--> Retry strategy",
+            "path": [
+              "Retry strategy",
+              "Forge"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Retry strategy --INCLUDES--> Four-attempt limit",
+            "path": [
+              "Retry strategy",
+              "Four-attempt limit"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Retry strategy --INCLUDES--> Randomized delays",
+            "path": [
+              "Retry strategy",
+              "Randomized delays"
+            ],
+            "score": 2.0
+          }
+        ]
+      },
+      {
+        "id": "org/ownership",
+        "score": 4.5,
+        "trace": [
+          {
+            "edge": "Download service --DEPENDS_ON--> Object storage",
+            "path": [
+              "Object storage",
+              "Download service"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Forge --DEPENDS_ON--> Object storage",
+            "path": [
+              "Object storage",
+              "Forge"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Download service --OWNED_BY--> API team",
+            "path": [
+              "Object storage",
+              "Download service",
+              "API team"
+            ],
+            "score": 0.5
+          }
+        ]
+      },
+      {
+        "id": "postmortem/uploads",
+        "score": 4.5,
+        "trace": [
+          {
+            "edge": "June slowdown --AFFECTED--> Object storage",
+            "path": [
+              "Object storage",
+              "June slowdown"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "June slowdown --MOTIVATED--> Retry strategy",
+            "path": [
+              "Retry strategy",
+              "June slowdown"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Uma --DOCUMENTED--> Write bottleneck",
+            "path": [
+              "Storage team",
+              "Uma",
+              "Write bottleneck"
+            ],
+            "score": 0.5
+          }
+        ]
+      },
+      {
+        "id": "adr/capacity",
+        "score": 3.0,
+        "trace": [
+          {
+            "edge": "Storage load test --MEASURED--> Write latency",
+            "path": [
+              "Storage load test",
+              "Write latency"
+            ],
+            "score": 2.0
+          },
+          {
+            "edge": "Forge --LIMITED_BY--> 40-worker limit",
+            "path": [
+              "Object storage",
+              "Forge",
+              "40-worker limit"
+            ],
+            "score": 0.5
+          },
+          {
+            "edge": "Export API --LIMITED_BY--> 32-replica ceiling",
+            "path": [
+              "API scaling review",
+              "32-replica ceiling",
+              "Export API"
+            ],
+            "score": 0.5
+          }
+        ]
+      }
+    ],
+    "answer": "Scaling and retry decisions influenced by storage performance include:\n\n**Capacity Limits (Adopted Decisions):**\n*   The Forge worker limit was retained at 40 because storage load testing showed that write latency doubled at 48 concurrent writers ([adr/capacity]).\n*   The API ceiling was set at 32 replicas to protect the shared catalog from connection pool exhaustion ([adr/capacity], [meeting/api_scaling]).\n\n**Retry Policy (Adopted and Proposed):**\n*   The Forge retry policy handles failures from object storage, including network timeouts or HTTP 429, 500, 502, 503, and 504 codes ([wiki/upload_retries]).\n*   Following the June 10 incident, Mira proposed implementing randomized retry delays and a four-attempt limit ([postmortem/uploads]).\n\n**Contributions:**\n*   Cole suggested increasing the Forge quota from 32 to 50 ([meeting/api_scaling]).\n*   Eli advised maintaining the 32-replica cap, noting that exceeding this risked starving the reporting service of connections ([meeting/api_scaling]).\n*   Mira proposed randomized retry delays and a four-attempt limit after the incident ([postmortem/uploads]).",
+    "provider": "lmstudio",
+    "model": "google/gemma-4-e4b"
+  },
+  {
+    "id": 10,
+    "category": "Multi-hop",
+    "question": "Which scaling and retry decisions were influenced by storage performance, and who contributed to them?",
+    "reference": "Uma recommended 40 writers and Cole agreed. During the slowdown Cole raised the question of more workers, Uma advised against it and Mira proposed randomized delays and a four-attempt limit.",
+    "relevant": [
+      "meeting/compute",
+      "meeting/upload_retries",
+      "postmortem/uploads",
+      "adr/capacity"
+    ],
+    "method": "vector",
+    "precision_at_5": 0.8,
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "retrieval_ms": 2.02,
+    "hits": [
+      {
+        "id": "postmortem/uploads",
+        "distance_squared": 1.1503019332885742
+      },
+      {
+        "id": "adr/capacity",
+        "distance_squared": 1.2026135921478271
+      },
+      {
+        "id": "meeting/upload_retries",
+        "distance_squared": 1.2416752576828003
+      },
+      {
+        "id": "meeting/compute",
+        "distance_squared": 1.2991021871566772
+      },
+      {
+        "id": "meeting/api_scaling",
+        "distance_squared": 1.391122579574585
+      }
+    ],
+    "answer": "Several scaling and retry decisions were influenced by storage performance:\n\n**Scaling Limits (Influenced by Storage Latency):**\n*   The 40-worker limit for Forge was retained because storage load tests showed that write latency doubled at 48 concurrent writers [adr/capacity, meeting/compute].\n*   The team did not transfer the Forge cap to the Export API because its 32-replica ceiling protects the shared catalog from connection pool exhaustion [adr/capacity].\n\n**Retry and Incident Response (Influenced by Storage Bottleneck):**\n*   During the June 10 incident, the team rejected raising the Forge worker ceiling because additional writers would have amplified retry traffic against the bottlenecked writes [postmortem/uploads, meeting/upload_retries].\n*   Following the incident, Mira proposed implementing randomized retry delays and a four-attempt limit [postmortem/uploads, meeting/upload_retries].\n*   Eli suggested tracking how quickly accepted exports finish separately from API availability [postmortem/uploads, meeting/upload_retries].\n\n**Contributors:**\n*   Uma documented the write bottleneck [postmortem/uploads] and noted that at 48 concurrent writers, write latency doubled [meeting/compute].\n*   Mira proposed the randomized retry delays and four-attempt limit [postmortem/uploads, meeting/upload_retries].\n*   Eli requested a separate completion indicator to track late exports [postmortem/uploads, meeting/upload_retries].",
+    "provider": "lmstudio",
+    "model": "google/gemma-4-e4b"
+  }
+]

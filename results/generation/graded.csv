@@ -1,0 +1,100 @@
+id,category,question,reference,relevant,method,precision_at_5,recall_at_5,reciprocal_rank,retrieval_ms,hits,answer,provider,model,manual_correctness,review_notes
+1,Fact,What is the maximum number of Forge workers?,40 workers.,wiki/compute; meeting/compute; adr/capacity; code/compute; meeting/upload_retries,graph,0.8,0.8,1.0,2.99,meeting/compute; org/ownership; wiki/compute; adr/capacity; meeting/upload_retries,"The current maximum desired count for Forge workers is 40 [wiki/compute]. This limit was adopted after testing, as the storage load test showed that write latency doubled at 48 concurrent writers [adr/capacity].",lmstudio,google/gemma-4-e4b,2,Answer B.
+1,Fact,What is the maximum number of Forge workers?,40 workers.,wiki/compute; meeting/compute; adr/capacity; code/compute; meeting/upload_retries,vector,0.6,0.6,1.0,14.27,code/compute; wiki/compute; adr/capacity; wiki/api_scaling; postmortem/uploads,"The maximum desired count for Forge workers is 40 [wiki/compute, code/compute]. This limit was retained because storage load tests showed that write latency doubled at 48 concurrent writers [adr/capacity].",lmstudio,google/gemma-4-e4b,2,Answer A.
+2,Fact,How long are completed archives retained before becoming eligible for deletion?,30 days from upload; cleanup runs at 02:00 UTC.,wiki/storage; code/storage; meeting/storage,graph,0.6,1.0,1.0,3.89,code/storage; meeting/storage; wiki/storage; meeting/compute; meeting/upload_retries,"Completed archives become eligible for deletion 30 days after upload, measured in UTC [wiki/storage].
+
+*   The retention period is defined as 30 days [code/storage].
+*   A nightly cleanup job runs at 02:00 UTC [wiki/storage].
+*   The API stops issuing links at the eligibility boundary [wiki/storage].",lmstudio,google/gemma-4-e4b,2,Answer B.
+2,Fact,How long are completed archives retained before becoming eligible for deletion?,30 days from upload; cleanup runs at 02:00 UTC.,wiki/storage; code/storage; meeting/storage,vector,0.6,1.0,1.0,1.38,meeting/storage; wiki/storage; code/storage; wiki/upload_retries; postmortem/uploads,"Completed archives become eligible for deletion 30 days after upload, measured in UTC [wiki/storage]. This retention period is also reflected in the code base as `RETENTION = timedelta(days=30)` [code/storage].",lmstudio,google/gemma-4-e4b,1,Answer A.
+3,Semantic,How does Northstar prevent repeat attempts from overwhelming storage?,"Randomize delays with increasing caps of 1, 2 and 4 seconds and stop after four total attempts.",wiki/upload_retries; code/upload_retries; meeting/upload_retries; postmortem/uploads,graph,0.2,0.25,0.5,4.49,org/ownership; postmortem/uploads; wiki/reliability; adr/capacity; meeting/compute,"Northstar employs several measures related to scaling and retry behavior:
+
+**Adopted Limits:**
+*   The Forge service has a retained 40-worker limit [adr/capacity, meeting/compute]. This cap was established because load tests showed that write latency doubled when reaching 48 concurrent writers [adr/capacity, meeting/compute].
+
+**Proposed Solutions (Post-Incident):**
+*   Following the June 10 incident, Mira proposed implementing randomized retry delays and a four-attempt limit [postmortem/uploads].",lmstudio,google/gemma-4-e4b,1,Answer A.
+3,Semantic,How does Northstar prevent repeat attempts from overwhelming storage?,"Randomize delays with increasing caps of 1, 2 and 4 seconds and stop after four total attempts.",wiki/upload_retries; code/upload_retries; meeting/upload_retries; postmortem/uploads,vector,0.6,0.75,1.0,2.2,wiki/upload_retries; wiki/reliability; postmortem/uploads; wiki/storage; meeting/upload_retries,"Northstar employs several mechanisms to manage and prevent repeat attempts from overwhelming storage:
+
+*   **Randomized Delay:** After the first three failed attempts, a random delay is chosen (ranging from zero up to 1, 2, or 4 seconds depending on the attempt number) to spread retries across workers [wiki/upload_retries]. This was adopted following the June 10 incident where synchronized two-second retries amplified write slowdown [postmortem/uploads, meeting/upload_retries].
+*   **Attempt Limit:** Each job is subject to a maximum of four attempts [wiki/upload_retries].
+*   **Checksum Verification:** After a timeout, the worker checks whether the expected checksum is already present before resending bytes; if it matches, success is recorded [wiki/upload_retries].
+*   **Worker Ceiling:** The team rejected raising the Forge worker ceiling during slowdowns because additional writers would have amplified retry traffic [postmortem/uploads].",lmstudio,google/gemma-4-e4b,2,Answer B.
+4,Semantic,How do we measure whether customers get their reports on time?,"At least 99% of accepted jobs must produce a downloadable archive within ten minutes, measured by deadline over 30 days.",wiki/reliability; meeting/reliability,graph,0.4,1.0,0.3333333333333333,3.57,meeting/authorization; postmortem/uploads; wiki/reliability; meeting/reliability; meeting/upload_retries,"The timeliness of report delivery is measured through the ""Export completion"" objective, which tracks customer outcomes over a rolling 30-day window [wiki/reliability].
+
+The specific measurement is:
+*   At least 99% of accepted jobs must have a downloadable archive within ten minutes of acceptance [wiki/reliability].
+*   This metric applies to jobs whose deadline falls within the rolling window [wiki/reliability].
+*   The system counts each report ID once, regardless of retries. A job that finishes exactly at its deadline is considered successful; a late success counts as a miss [wiki/reliability].",lmstudio,google/gemma-4-e4b,2,Answer B.
+4,Semantic,How do we measure whether customers get their reports on time?,"At least 99% of accepted jobs must produce a downloadable archive within ten minutes, measured by deadline over 30 days.",wiki/reliability; meeting/reliability,vector,0.2,0.5,1.0,10.53,wiki/reliability; meeting/storage; wiki/authorization; meeting/compute; code/storage,"Report timeliness is measured using the ""Export completion"" objective:
+
+*   The system tracks whether at least 99% of accepted jobs have a downloadable archive within ten minutes of acceptance [wiki/reliability].
+*   The measurement counts jobs whose ten-minute deadline falls within the rolling window [wiki/reliability].
+*   A job that completes exactly at its deadline is counted as successful, while a late success counts as a miss [wiki/reliability].",lmstudio,google/gemma-4-e4b,1,Answer A.
+5,Decision,Who recommended the Forge worker limit and what did the load test show?,Uma recommended 40. Write latency stayed flat through 40 and doubled at 48.,meeting/compute; adr/capacity,graph,0.4,1.0,1.0,7.94,meeting/compute; adr/capacity; org/ownership; wiki/compute; meeting/api_scaling,"Uma suggested capping the workers at 40 [meeting/compute]. The upload test showed that the system stayed flat through 40 concurrent writers, but at 48, write latency doubled [meeting/compute]. This led to the retention of the 40-worker limit on Forge [adr/capacity].",lmstudio,google/gemma-4-e4b,1,Answer A.
+5,Decision,Who recommended the Forge worker limit and what did the load test show?,Uma recommended 40. Write latency stayed flat through 40 and doubled at 48.,meeting/compute; adr/capacity,vector,0.4,1.0,1.0,10.84,adr/capacity; code/compute; wiki/compute; postmortem/uploads; meeting/compute,"Uma (Storage) recommended capping the limit at 40 [meeting/compute]. The load test showed that the system stayed flat through 40 concurrent writers, but at 48 concurrent writers, write latency doubled [meeting/compute, adr/capacity].",lmstudio,google/gemma-4-e4b,1,Answer B.
+6,People,Who participated in the API scaling review and what constraints did they identify?,Mira: latency and burst behavior. Cole: compute quota of 50. Eli: catalog connections constrain the pool to 32 replicas.,meeting/api_scaling; adr/capacity; wiki/api_scaling,graph,0.2,0.3333333333333333,1.0,3.79,meeting/api_scaling; org/ownership; wiki/reliability; meeting/reliability; meeting/upload_retries,"The participants in the API scaling review were Mira (Compute), Eli (API), and Cole (Operations) [meeting/api_scaling].
+
+The constraints identified were:
+*   **Latency and Throughput:** At 80 requests per second per replica, p95 latency reached 530 milliseconds; at 60 requests per second, it remained under 250 milliseconds [meeting/api_scaling].
+*   **Connection Pool Limit:** Eli noted that beyond 32 replicas, there was a risk of starving the reporting service because each replica maintains a catalog connection pool [meeting/api_scaling].
+*   **Quota vs. Operational Limit:** Cole questioned why the scaling stopped at 32 when compute quota allowed for 50 [meeting/api_scaling].",lmstudio,google/gemma-4-e4b,2,Answer A.
+6,People,Who participated in the API scaling review and what constraints did they identify?,Mira: latency and burst behavior. Cole: compute quota of 50. Eli: catalog connections constrain the pool to 32 replicas.,meeting/api_scaling; adr/capacity; wiki/api_scaling,vector,0.6,1.0,1.0,1.6,adr/capacity; code/api_scaling; wiki/compute; wiki/api_scaling; meeting/api_scaling,"The API scaling review involved Mira (Compute), Eli (API), and Cole (Operations) [meeting/api_scaling].
+
+The constraints identified included:
+*   **Latency:** At 80 requests per second per replica, p95 latency reached 530 milliseconds; they decided to use 60 requests per second for planning [meeting/api_scaling].
+*   **Connection Pool:** Going beyond 32 replicas risks starving the reporting service of connections [meeting/api_scaling].
+*   **Scaling Window:** They agreed to use the highest rate observed in the last three minutes [meeting/api_scaling].",lmstudio,google/gemma-4-e4b,2,Answer B.
+7,Dependency,Which services directly depend on object storage and how did the June slowdown affect customers?,Forge writes and the download service signs reads. New archives were delayed despite successful API requests.,org/ownership; postmortem/uploads; meeting/upload_retries,graph,0.6,1.0,1.0,6.54,org/ownership; postmortem/uploads; org/directory; meeting/upload_retries; wiki/storage,"The services that directly depend on object storage are Forge and the Download service [org/ownership].
+
+During the June slowdown, object storage began returning 503s starting at 08:12 UTC [postmortem/uploads]. This write bottleneck caused customers to wait for newly generated files, even though the Export API continued accepting requests normally [postmortem/uploads].",lmstudio,google/gemma-4-e4b,1,Answer B.
+7,Dependency,Which services directly depend on object storage and how did the June slowdown affect customers?,Forge writes and the download service signs reads. New archives were delayed despite successful API requests.,org/ownership; postmortem/uploads; meeting/upload_retries,vector,0.6,1.0,1.0,2.1,meeting/upload_retries; postmortem/uploads; org/ownership; meeting/api_scaling; meeting/compute,"The services that directly depend on object storage are Forge and the Download service [org/ownership].
+
+During the June slowdown, which began when object storage returned 503s at 08:12 UTC, the bottleneck was in writes [postmortem/uploads]. This meant that while the Export API remained available and accepted requests normally, customers had to wait for newly generated files [meeting/upload_retries][postmortem/uploads].",lmstudio,google/gemma-4-e4b,2,Answer A.
+8,Cause,What incident led to changes in retry strategy and who proposed the changes?,On June 10 synchronized retries amplified storage 503s. Mira proposed randomized waits and four attempts total.,meeting/upload_retries; postmortem/uploads,graph,0.4,1.0,0.3333333333333333,1.14,wiki/upload_retries; org/directory; postmortem/uploads; meeting/upload_retries; code/upload_retries,"The incident was a slowdown involving delayed archives on June 10, when object storage began returning 503s at 08:12 UTC [postmortem/uploads, meeting/upload_retries]. The problem was that Forge workers retried synchronously at two-second intervals, which amplified the write slowdown [postmortem/uploads, meeting/upload_retries].
+
+Mira proposed the changes to randomize the wait and limit attempts to four total [postmortem/uploads, meeting/upload_retries].",lmstudio,google/gemma-4-e4b,2,Answer B.
+8,Cause,What incident led to changes in retry strategy and who proposed the changes?,On June 10 synchronized retries amplified storage 503s. Mira proposed randomized waits and four attempts total.,meeting/upload_retries; postmortem/uploads,vector,0.4,1.0,0.5,1.69,code/upload_retries; postmortem/uploads; wiki/upload_retries; meeting/upload_retries; wiki/reliability,"The incident involved object storage returning 503s starting at 08:12 UTC on June 10 [postmortem/uploads, meeting/upload_retries]. Forge workers retried together at two-second intervals, which amplified the write slowdown [postmortem/uploads, meeting/upload_retries].
+
+Mira proposed the changes to implement randomized retry delays and a four-attempt limit [postmortem/uploads, meeting/upload_retries].",lmstudio,google/gemma-4-e4b,1,Answer A.
+9,Multi-hop,Why was the filter release postponed despite the API meeting its availability objective?,API failures were 20/25 allowed. Completion missed 13 deadlines versus 12 allowed; exceeding either allowance blocks nonessential releases.,meeting/reliability; wiki/reliability,graph,0.4,1.0,1.0,3.67,meeting/reliability; wiki/reliability; meeting/api_scaling; org/ownership; meeting/upload_retries,"The filter release was postponed because, although the API availability objective may have been met, the Export completion objective had been missed [meeting/reliability].
+
+The reliability objectives are:
+*   **API availability:** At least 99.9% of eligible API requests must succeed [wiki/reliability].
+*   **Export completion:** At least 99% of accepted jobs must have a downloadable archive within ten minutes of acceptance [wiki/reliability].
+
+On the date of the meeting, 13 out of 1200 jobs missed their ten-minute deadlines [meeting/reliability]. Since the reliability policy requires freezing nonessential export releases if either objective exceeds its allowance, and the Export completion objective was missed, the filter release was put on hold [meeting/reliability].",lmstudio,google/gemma-4-e4b,2,Answer A. Revised pair: final tie after reveal.
+9,Multi-hop,Why was the filter release postponed despite the API meeting its availability objective?,API failures were 20/25 allowed. Completion missed 13 deadlines versus 12 allowed; exceeding either allowance blocks nonessential releases.,meeting/reliability; wiki/reliability,vector,0.4,1.0,1.0,1.62,meeting/reliability; meeting/storage; wiki/reliability; meeting/api_scaling; meeting/authentication,"The filter release was held because the Export completion objective had not been met, despite the API availability being acceptable.
+
+During the measurement window:
+*   13 out of 1,200 jobs missed the ten-minute deadline for having a downloadable archive [meeting/reliability].
+*   The reliability objective allows for a maximum of 12 misses (99% success rate), and since the service had 13 misses, the release was put on hold [meeting/reliability].",lmstudio,google/gemma-4-e4b,2,Answer B. Revised pair: final tie after reveal.
+10,Multi-hop,"Which scaling and retry decisions were influenced by storage performance, and who contributed to them?","Uma recommended 40 writers and Cole agreed. During the slowdown Cole raised the question of more workers, Uma advised against it and Mira proposed randomized delays and a four-attempt limit.",meeting/compute; meeting/upload_retries; postmortem/uploads; adr/capacity,graph,0.4,0.5,0.25,5.66,meeting/api_scaling; wiki/upload_retries; org/ownership; postmortem/uploads; adr/capacity,"Scaling and retry decisions influenced by storage performance include:
+
+**Capacity Limits (Adopted Decisions):**
+*   The Forge worker limit was retained at 40 because storage load testing showed that write latency doubled at 48 concurrent writers ([adr/capacity]).
+*   The API ceiling was set at 32 replicas to protect the shared catalog from connection pool exhaustion ([adr/capacity], [meeting/api_scaling]).
+
+**Retry Policy (Adopted and Proposed):**
+*   The Forge retry policy handles failures from object storage, including network timeouts or HTTP 429, 500, 502, 503, and 504 codes ([wiki/upload_retries]).
+*   Following the June 10 incident, Mira proposed implementing randomized retry delays and a four-attempt limit ([postmortem/uploads]).
+
+**Contributions:**
+*   Cole suggested increasing the Forge quota from 32 to 50 ([meeting/api_scaling]).
+*   Eli advised maintaining the 32-replica cap, noting that exceeding this risked starving the reporting service of connections ([meeting/api_scaling]).
+*   Mira proposed randomized retry delays and a four-attempt limit after the incident ([postmortem/uploads]).",lmstudio,google/gemma-4-e4b,2,Answer A.
+10,Multi-hop,"Which scaling and retry decisions were influenced by storage performance, and who contributed to them?","Uma recommended 40 writers and Cole agreed. During the slowdown Cole raised the question of more workers, Uma advised against it and Mira proposed randomized delays and a four-attempt limit.",meeting/compute; meeting/upload_retries; postmortem/uploads; adr/capacity,vector,0.8,1.0,1.0,2.02,postmortem/uploads; adr/capacity; meeting/upload_retries; meeting/compute; meeting/api_scaling,"Several scaling and retry decisions were influenced by storage performance:
+
+**Scaling Limits (Influenced by Storage Latency):**
+*   The 40-worker limit for Forge was retained because storage load tests showed that write latency doubled at 48 concurrent writers [adr/capacity, meeting/compute].
+*   The team did not transfer the Forge cap to the Export API because its 32-replica ceiling protects the shared catalog from connection pool exhaustion [adr/capacity].
+
+**Retry and Incident Response (Influenced by Storage Bottleneck):**
+*   During the June 10 incident, the team rejected raising the Forge worker ceiling because additional writers would have amplified retry traffic against the bottlenecked writes [postmortem/uploads, meeting/upload_retries].
+*   Following the incident, Mira proposed implementing randomized retry delays and a four-attempt limit [postmortem/uploads, meeting/upload_retries].
+*   Eli suggested tracking how quickly accepted exports finish separately from API availability [postmortem/uploads, meeting/upload_retries].
+
+**Contributors:**
+*   Uma documented the write bottleneck [postmortem/uploads] and noted that at 48 concurrent writers, write latency doubled [meeting/compute].
+*   Mira proposed the randomized retry delays and four-attempt limit [postmortem/uploads, meeting/upload_retries].
+*   Eli requested a separate completion indicator to track late exports [postmortem/uploads, meeting/upload_retries].",lmstudio,google/gemma-4-e4b,1,Answer B.

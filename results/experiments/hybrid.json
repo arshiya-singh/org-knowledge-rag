@@ -1,0 +1,4261 @@
+[
+  {
+    "id": 1,
+    "question": "What is the maximum number of Forge workers?",
+    "seeds": [
+      "Forge",
+      "desired_workers",
+      "40-worker limit",
+      "Deploying the 40-worker limit"
+    ],
+    "rankings": {
+      "graph": [
+        {
+          "id": "meeting/compute",
+          "score": 6.0
+        },
+        {
+          "id": "org/ownership",
+          "score": 6.0
+        },
+        {
+          "id": "wiki/compute",
+          "score": 5.0
+        },
+        {
+          "id": "adr/capacity",
+          "score": 3.5
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 3.0
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 3.0
+        },
+        {
+          "id": "code/compute",
+          "score": 2.0
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 1.5
+        },
+        {
+          "id": "org/directory",
+          "score": 1.5
+        },
+        {
+          "id": "meeting/storage",
+          "score": 1.0
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 1.0
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 1.0
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.5
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.5
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.5
+        }
+      ],
+      "vector": [
+        {
+          "id": "code/compute",
+          "score": 0.5551910996437073
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.4963487386703491
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.46146082878112793
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.40693897008895874
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.35735541582107544
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.3137686252593994
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.2982637286186218
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.292169451713562
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.285483717918396
+        },
+        {
+          "id": "org/directory",
+          "score": 0.26604199409484863
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.2535426616668701
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.22994071245193481
+        },
+        {
+          "id": "code/api_scaling",
+          "score": 0.22527378797531128
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.2066231369972229
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.20278823375701904
+        },
+        {
+          "id": "code/storage",
+          "score": 0.13698673248291016
+        },
+        {
+          "id": "meeting/authentication",
+          "score": 0.1209641695022583
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.11343389749526978
+        },
+        {
+          "id": "code/reliability",
+          "score": 0.11204540729522705
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.09874200820922852
+        },
+        {
+          "id": "code/authentication",
+          "score": 0.09808140993118286
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.07819092273712158
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.05489557981491089
+        },
+        {
+          "id": "code/authorization",
+          "score": 0.04916667938232422
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.03594475984573364
+        }
+      ],
+      "restricted_vector": [
+        {
+          "id": "code/compute",
+          "score": 0.5551910996437073
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.4963487386703491
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.46146082878112793
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.35735541582107544
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.3137686252593994
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.2982637286186218
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.292169451713562
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.285483717918396
+        },
+        {
+          "id": "org/directory",
+          "score": 0.26604199409484863
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.2535426616668701
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.22994071245193481
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.2066231369972229
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.11343389749526978
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.09874200820922852
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.07819092273712158
+        }
+      ],
+      "minmax": [
+        {
+          "id": "wiki/compute",
+          "score": 0.847411308304428
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.7242960687814853
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.6744775493514519
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.6590668065355156
+        },
+        {
+          "id": "code/compute",
+          "score": 0.6363636363636364
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.4742094307872132
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.4445606919498033
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.3380796917326616
+        },
+        {
+          "id": "org/directory",
+          "score": 0.2878178977107656
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.23068419734003437
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.2292613315095629
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.13462491260800213
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.1278513987575952
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.06699655577976552
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.0
+        }
+      ],
+      "rrf": [
+        {
+          "id": "wiki/compute",
+          "score": 0.03200204813108039
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.03149801587301587
+        },
+        {
+          "id": "code/compute",
+          "score": 0.03131881575727918
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.03131881575727918
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.030536130536130537
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.03021353930031804
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.030090497737556562
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.029709507042253523
+        },
+        {
+          "id": "org/directory",
+          "score": 0.028985507246376812
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.028484848484848488
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.028404512489927477
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.02817460317460317
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.027799227799227798
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.027402402402402402
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.027031963470319637
+        }
+      ]
+    },
+    "contributions": {
+      "meeting/compute": {
+        "graph_rank": 1,
+        "semantic_rank": 7,
+        "graph_scaled": 1.0,
+        "semantic_scaled": 0.44859213756297067
+      },
+      "org/ownership": {
+        "graph_rank": 2,
+        "semantic_rank": 11,
+        "graph_scaled": 1.0,
+        "semantic_scaled": 0.31813361307103133
+      },
+      "wiki/compute": {
+        "graph_rank": 3,
+        "semantic_rank": 2,
+        "graph_scaled": 0.8181818181818182,
+        "semantic_scaled": 0.8766407984270378
+      },
+      "adr/capacity": {
+        "graph_rank": 4,
+        "semantic_rank": 3,
+        "graph_scaled": 0.5454545454545454,
+        "semantic_scaled": 0.8035005532483582
+      },
+      "meeting/upload_retries": {
+        "graph_rank": 5,
+        "semantic_rank": 8,
+        "graph_scaled": 0.45454545454545453,
+        "semantic_scaled": 0.43457592935415207
+      },
+      "wiki/upload_retries": {
+        "graph_rank": 6,
+        "semantic_rank": 5,
+        "graph_scaled": 0.45454545454545453,
+        "semantic_scaled": 0.493873407028972
+      },
+      "code/compute": {
+        "graph_rank": 7,
+        "semantic_rank": 1,
+        "graph_scaled": 0.2727272727272727,
+        "semantic_scaled": 1.0
+      },
+      "meeting/reliability": {
+        "graph_rank": 8,
+        "semantic_rank": 13,
+        "graph_scaled": 0.18181818181818182,
+        "semantic_scaled": 0.07388461569700859
+      },
+      "org/directory": {
+        "graph_rank": 9,
+        "semantic_rank": 9,
+        "graph_scaled": 0.18181818181818182,
+        "semantic_scaled": 0.3938176136033494
+      },
+      "meeting/storage": {
+        "graph_rank": 10,
+        "semantic_rank": 14,
+        "graph_scaled": 0.09090909090909091,
+        "semantic_scaled": 0.04308402065044013
+      },
+      "postmortem/uploads": {
+        "graph_rank": 11,
+        "semantic_rank": 4,
+        "graph_scaled": 0.09090909090909091,
+        "semantic_scaled": 0.5852502925562323
+      },
+      "wiki/reliability": {
+        "graph_rank": 12,
+        "semantic_rank": 10,
+        "graph_scaled": 0.09090909090909091,
+        "semantic_scaled": 0.36761357211003487
+      },
+      "code/upload_retries": {
+        "graph_rank": 13,
+        "semantic_rank": 15,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.0
+      },
+      "meeting/api_scaling": {
+        "graph_rank": 14,
+        "semantic_rank": 12,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.26924982521600427
+      },
+      "wiki/storage": {
+        "graph_rank": 15,
+        "semantic_rank": 6,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.46136839468006874
+      }
+    }
+  },
+  {
+    "id": 2,
+    "question": "How long are completed archives retained before becoming eligible for deletion?",
+    "seeds": [
+      "eligible_for_deletion",
+      "Archive retention"
+    ],
+    "rankings": {
+      "graph": [
+        {
+          "id": "code/storage",
+          "score": 4.0
+        },
+        {
+          "id": "meeting/storage",
+          "score": 4.0
+        },
+        {
+          "id": "wiki/storage",
+          "score": 2.0
+        },
+        {
+          "id": "meeting/compute",
+          "score": 1.5
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 1.0
+        },
+        {
+          "id": "org/directory",
+          "score": 1.0
+        },
+        {
+          "id": "org/ownership",
+          "score": 1.0
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 1.0
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.5
+        }
+      ],
+      "vector": [
+        {
+          "id": "meeting/storage",
+          "score": 0.6442127823829651
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.5942253172397614
+        },
+        {
+          "id": "code/storage",
+          "score": 0.5470439493656158
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.3929130434989929
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.28794384002685547
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.250341534614563
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.20646965503692627
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.2016826868057251
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.18151730298995972
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.18081974983215332
+        },
+        {
+          "id": "code/reliability",
+          "score": 0.15559345483779907
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.14202523231506348
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.1376832127571106
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.1336117386817932
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.1309264898300171
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.11476737260818481
+        },
+        {
+          "id": "org/directory",
+          "score": 0.1119241714477539
+        },
+        {
+          "id": "code/authorization",
+          "score": 0.1101306676864624
+        },
+        {
+          "id": "code/api_scaling",
+          "score": 0.09989804029464722
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.0957903265953064
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.049458980560302734
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.035019755363464355
+        },
+        {
+          "id": "code/compute",
+          "score": 0.03337341547012329
+        },
+        {
+          "id": "meeting/authentication",
+          "score": 0.018321454524993896
+        },
+        {
+          "id": "code/authentication",
+          "score": -0.02111959457397461
+        }
+      ],
+      "restricted_vector": [
+        {
+          "id": "meeting/storage",
+          "score": 0.6442127823829651
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.5942253172397614
+        },
+        {
+          "id": "code/storage",
+          "score": 0.5470439493656158
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.28794384002685547
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.2016826868057251
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.18151730298995972
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.1376832127571106
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.1336117386817932
+        },
+        {
+          "id": "org/directory",
+          "score": 0.1119241714477539
+        }
+      ],
+      "minmax": [
+        {
+          "id": "meeting/storage",
+          "score": 1.0
+        },
+        {
+          "id": "code/storage",
+          "score": 0.9087254254354351
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.6673304872563611
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.23677089227011788
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.16705364150483984
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.13680018573000582
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.09180057149441452
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.08431376654881723
+        },
+        {
+          "id": "org/directory",
+          "score": 0.07142857142857142
+        }
+      ],
+      "rrf": [
+        {
+          "id": "meeting/storage",
+          "score": 0.03252247488101534
+        },
+        {
+          "id": "code/storage",
+          "score": 0.032266458495966696
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.03200204813108039
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.03055037313432836
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.030536130536130537
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.030330882352941176
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.029877369007803793
+        },
+        {
+          "id": "org/directory",
+          "score": 0.02964426877470356
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.029631255487269532
+        }
+      ]
+    },
+    "contributions": {
+      "code/storage": {
+        "graph_rank": 1,
+        "semantic_rank": 3,
+        "graph_scaled": 1.0,
+        "semantic_scaled": 0.8174508508708701
+      },
+      "meeting/storage": {
+        "graph_rank": 2,
+        "semantic_rank": 1,
+        "graph_scaled": 1.0,
+        "semantic_scaled": 1.0
+      },
+      "wiki/storage": {
+        "graph_rank": 3,
+        "semantic_rank": 2,
+        "graph_scaled": 0.42857142857142855,
+        "semantic_scaled": 0.9060895459412938
+      },
+      "meeting/compute": {
+        "graph_rank": 4,
+        "semantic_rank": 7,
+        "graph_scaled": 0.2857142857142857,
+        "semantic_scaled": 0.04839299729539397
+      },
+      "meeting/upload_retries": {
+        "graph_rank": 5,
+        "semantic_rank": 6,
+        "graph_scaled": 0.14285714285714285,
+        "semantic_scaled": 0.1307432286028688
+      },
+      "org/directory": {
+        "graph_rank": 6,
+        "semantic_rank": 9,
+        "graph_scaled": 0.14285714285714285,
+        "semantic_scaled": 0.0
+      },
+      "org/ownership": {
+        "graph_rank": 7,
+        "semantic_rank": 8,
+        "graph_scaled": 0.14285714285714285,
+        "semantic_scaled": 0.0407440001316862
+      },
+      "postmortem/uploads": {
+        "graph_rank": 8,
+        "semantic_rank": 4,
+        "graph_scaled": 0.14285714285714285,
+        "semantic_scaled": 0.3306846416830929
+      },
+      "meeting/reliability": {
+        "graph_rank": 9,
+        "semantic_rank": 5,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.16862753309763445
+      }
+    }
+  },
+  {
+    "id": 3,
+    "question": "How does Northstar prevent repeat attempts from overwhelming storage?",
+    "seeds": [
+      "Storage team",
+      "Object storage",
+      "Northstar Export",
+      "Storage load test",
+      "Four-attempt limit"
+    ],
+    "rankings": {
+      "graph": [
+        {
+          "id": "org/ownership",
+          "score": 6.0
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 4.5
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 4.5
+        },
+        {
+          "id": "adr/capacity",
+          "score": 3.0
+        },
+        {
+          "id": "meeting/compute",
+          "score": 3.0
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 3.0
+        },
+        {
+          "id": "org/directory",
+          "score": 3.0
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 2.5
+        },
+        {
+          "id": "wiki/storage",
+          "score": 2.0
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 1.5
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 1.5
+        },
+        {
+          "id": "meeting/storage",
+          "score": 1.0
+        },
+        {
+          "id": "wiki/compute",
+          "score": 1.0
+        },
+        {
+          "id": "code/storage",
+          "score": 0.5
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.5
+        },
+        {
+          "id": "meeting/authentication",
+          "score": 0.5
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.5
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.5
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.5
+        }
+      ],
+      "vector": [
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.44729191064834595
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.44438958168029785
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.43941688537597656
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.3955190181732178
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.38490092754364014
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.38252919912338257
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.3712800145149231
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.36948835849761963
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.345069944858551
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.342332661151886
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.31430840492248535
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.30946528911590576
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.2881506681442261
+        },
+        {
+          "id": "code/api_scaling",
+          "score": 0.25650089979171753
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.23689985275268555
+        },
+        {
+          "id": "org/directory",
+          "score": 0.23301011323928833
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.2193651795387268
+        },
+        {
+          "id": "code/storage",
+          "score": 0.18939757347106934
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.1786048412322998
+        },
+        {
+          "id": "meeting/authentication",
+          "score": 0.16775202751159668
+        },
+        {
+          "id": "code/compute",
+          "score": 0.16163575649261475
+        },
+        {
+          "id": "code/reliability",
+          "score": 0.09447699785232544
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.09012126922607422
+        },
+        {
+          "id": "code/authorization",
+          "score": 0.07484781742095947
+        },
+        {
+          "id": "code/authentication",
+          "score": 0.02128124237060547
+        }
+      ],
+      "restricted_vector": [
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.44729191064834595
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.44438958168029785
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.43941688537597656
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.3955190181732178
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.38490092754364014
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.38252919912338257
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.3712800145149231
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.36948835849761963
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.345069944858551
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.342332661151886
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.31430840492248535
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.30946528911590576
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.2881506681442261
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.23689985275268555
+        },
+        {
+          "id": "org/directory",
+          "score": 0.23301011323928833
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.2193651795387268
+        },
+        {
+          "id": "code/storage",
+          "score": 0.18939757347106934
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.1786048412322998
+        },
+        {
+          "id": "meeting/authentication",
+          "score": 0.16775202751159668
+        }
+      ],
+      "minmax": [
+        {
+          "id": "org/ownership",
+          "score": 0.8640410533186095
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.8584451026694477
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.8495506718488397
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.6818181818181819
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.6156768748229634
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.54375986924787
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.4807486535236225
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.45174549235978256
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.44262418138657744
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.42961649258306694
+        },
+        {
+          "id": "org/directory",
+          "score": 0.3439968329628047
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.31716031958883567
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.31226426741204133
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.30759312791076365
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.18322713770794657
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.12368150201891255
+        },
+        {
+          "id": "code/storage",
+          "score": 0.03871638228610796
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.019411923620562568
+        },
+        {
+          "id": "meeting/authentication",
+          "score": 0.0
+        }
+      ],
+      "rrf": [
+        {
+          "id": "postmortem/uploads",
+          "score": 0.03200204813108039
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.03200204813108039
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.03131881575727918
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.031099324975891997
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.030536130536130537
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.030117753623188408
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.029513888888888888
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.029083245521601686
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.028991596638655463
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.028850145288501453
+        },
+        {
+          "id": "org/directory",
+          "score": 0.028258706467661692
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.02797339593114241
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.02782608695652174
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.027272727272727275
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.027242401779095628
+        },
+        {
+          "id": "code/storage",
+          "score": 0.026500526500526502
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.026334026334026334
+        },
+        {
+          "id": "meeting/authentication",
+          "score": 0.02581612258494337
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.025478740668614087
+        }
+      ]
+    },
+    "contributions": {
+      "org/ownership": {
+        "graph_rank": 1,
+        "semantic_rank": 7,
+        "graph_scaled": 1.0,
+        "semantic_scaled": 0.728082106637219
+      },
+      "postmortem/uploads": {
+        "graph_rank": 2,
+        "semantic_rank": 3,
+        "graph_scaled": 0.7272727272727273,
+        "semantic_scaled": 0.9718286164249522
+      },
+      "wiki/reliability": {
+        "graph_rank": 3,
+        "semantic_rank": 2,
+        "graph_scaled": 0.7272727272727273,
+        "semantic_scaled": 0.9896174780661682
+      },
+      "adr/capacity": {
+        "graph_rank": 4,
+        "semantic_rank": 12,
+        "graph_scaled": 0.45454545454545453,
+        "semantic_scaled": 0.5069518525017905
+      },
+      "meeting/compute": {
+        "graph_rank": 5,
+        "semantic_rank": 13,
+        "graph_scaled": 0.45454545454545453,
+        "semantic_scaled": 0.43070290822770035
+      },
+      "meeting/upload_retries": {
+        "graph_rank": 6,
+        "semantic_rank": 5,
+        "graph_scaled": 0.45454545454545453,
+        "semantic_scaled": 0.7768082951004722
+      },
+      "org/directory": {
+        "graph_rank": 7,
+        "semantic_rank": 15,
+        "graph_scaled": 0.45454545454545453,
+        "semantic_scaled": 0.23344821138015492
+      },
+      "wiki/upload_retries": {
+        "graph_rank": 8,
+        "semantic_rank": 1,
+        "graph_scaled": 0.36363636363636365,
+        "semantic_scaled": 1.0
+      },
+      "wiki/storage": {
+        "graph_rank": 9,
+        "semantic_rank": 4,
+        "graph_scaled": 0.2727272727272727,
+        "semantic_scaled": 0.8147924657684672
+      },
+      "meeting/api_scaling": {
+        "graph_rank": 10,
+        "semantic_rank": 8,
+        "graph_scaled": 0.18181818181818182,
+        "semantic_scaled": 0.7216728029013832
+      },
+      "meeting/reliability": {
+        "graph_rank": 11,
+        "semantic_rank": 16,
+        "graph_scaled": 0.18181818181818182,
+        "semantic_scaled": 0.18463609359771133
+      },
+      "meeting/storage": {
+        "graph_rank": 12,
+        "semantic_rank": 11,
+        "graph_scaled": 0.09090909090909091,
+        "semantic_scaled": 0.5242771649124364
+      },
+      "wiki/compute": {
+        "graph_rank": 13,
+        "semantic_rank": 6,
+        "graph_scaled": 0.09090909090909091,
+        "semantic_scaled": 0.768323894257043
+      },
+      "code/storage": {
+        "graph_rank": 14,
+        "semantic_rank": 17,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.07743276457221591
+      },
+      "code/upload_retries": {
+        "graph_rank": 15,
+        "semantic_rank": 9,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.6343206391776713
+      },
+      "meeting/authentication": {
+        "graph_rank": 16,
+        "semantic_rank": 19,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.0
+      },
+      "wiki/api_scaling": {
+        "graph_rank": 17,
+        "semantic_rank": 10,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.6245285348240827
+      },
+      "wiki/authentication": {
+        "graph_rank": 18,
+        "semantic_rank": 14,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.2473630040378251
+      },
+      "wiki/authorization": {
+        "graph_rank": 19,
+        "semantic_rank": 18,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.038823847241125135
+      }
+    }
+  },
+  {
+    "id": 4,
+    "question": "How do we measure whether customers get their reports on time?",
+    "seeds": [
+      "Report delivery",
+      "Reports may include customer-level activity absent from the invoice"
+    ],
+    "rankings": {
+      "graph": [
+        {
+          "id": "meeting/authorization",
+          "score": 4.0
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 3.0
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 3.0
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 1.0
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 1.0
+        },
+        {
+          "id": "org/directory",
+          "score": 1.0
+        }
+      ],
+      "vector": [
+        {
+          "id": "wiki/reliability",
+          "score": 0.3118187189102173
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.30281591415405273
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.2963395118713379
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.2827543020248413
+        },
+        {
+          "id": "code/storage",
+          "score": 0.2754051685333252
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.27532315254211426
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.25783443450927734
+        },
+        {
+          "id": "code/api_scaling",
+          "score": 0.23338699340820312
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.19355207681655884
+        },
+        {
+          "id": "code/reliability",
+          "score": 0.17865324020385742
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.17646574974060059
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.1740720272064209
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.17256450653076172
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.1631854772567749
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.16231828927993774
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.14998680353164673
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.13637840747833252
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.1247720718383789
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.11707741022109985
+        },
+        {
+          "id": "meeting/authentication",
+          "score": 0.10160267353057861
+        },
+        {
+          "id": "code/compute",
+          "score": 0.08742010593414307
+        },
+        {
+          "id": "code/authorization",
+          "score": 0.07312369346618652
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.04388272762298584
+        },
+        {
+          "id": "org/directory",
+          "score": 0.015914440155029297
+        },
+        {
+          "id": "code/authentication",
+          "score": -0.022425174713134766
+        }
+      ],
+      "restricted_vector": [
+        {
+          "id": "wiki/reliability",
+          "score": 0.3118187189102173
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.27532315254211426
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.17646574974060059
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.1631854772567749
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.1247720718383789
+        },
+        {
+          "id": "org/directory",
+          "score": 0.015914440155029297
+        }
+      ],
+      "minmax": [
+        {
+          "id": "wiki/reliability",
+          "score": 0.8333333333333333
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.6839406177925047
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.5821824505567921
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.43833214152625166
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.27128926668613845
+        },
+        {
+          "id": "org/directory",
+          "score": 0.0
+        }
+      ],
+      "rrf": [
+        {
+          "id": "wiki/reliability",
+          "score": 0.032266458495966696
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.03177805800756621
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.031754032258064516
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.031754032258064516
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.03125763125763126
+        },
+        {
+          "id": "org/directory",
+          "score": 0.030303030303030304
+        }
+      ]
+    },
+    "contributions": {
+      "meeting/authorization": {
+        "graph_rank": 1,
+        "semantic_rank": 5,
+        "graph_scaled": 1.0,
+        "semantic_scaled": 0.3678812355850094
+      },
+      "postmortem/uploads": {
+        "graph_rank": 2,
+        "semantic_rank": 4,
+        "graph_scaled": 0.6666666666666666,
+        "semantic_scaled": 0.4976982344469176
+      },
+      "wiki/reliability": {
+        "graph_rank": 3,
+        "semantic_rank": 1,
+        "graph_scaled": 0.6666666666666666,
+        "semantic_scaled": 1.0
+      },
+      "meeting/reliability": {
+        "graph_rank": 4,
+        "semantic_rank": 2,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.8766642830525033
+      },
+      "meeting/upload_retries": {
+        "graph_rank": 5,
+        "semantic_rank": 3,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.5425785333722769
+      },
+      "org/directory": {
+        "graph_rank": 6,
+        "semantic_rank": 6,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.0
+      }
+    }
+  },
+  {
+    "id": 5,
+    "question": "Who recommended the Forge worker limit and what did the load test show?",
+    "seeds": [
+      "40-worker limit",
+      "Storage load test",
+      "Forge",
+      "Deploying the 40-worker limit",
+      "Arranging a shared database load test",
+      "desired_workers"
+    ],
+    "rankings": {
+      "graph": [
+        {
+          "id": "meeting/compute",
+          "score": 12.0
+        },
+        {
+          "id": "adr/capacity",
+          "score": 7.0
+        },
+        {
+          "id": "org/ownership",
+          "score": 6.0
+        },
+        {
+          "id": "wiki/compute",
+          "score": 6.0
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 4.0
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 4.0
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 3.5
+        },
+        {
+          "id": "code/compute",
+          "score": 2.0
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 1.5
+        },
+        {
+          "id": "meeting/storage",
+          "score": 1.5
+        },
+        {
+          "id": "org/directory",
+          "score": 1.5
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 1.0
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 1.0
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.5
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.5
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.5
+        }
+      ],
+      "vector": [
+        {
+          "id": "adr/capacity",
+          "score": 0.5346123576164246
+        },
+        {
+          "id": "code/compute",
+          "score": 0.4939635396003723
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.481093168258667
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.45847976207733154
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.42022037506103516
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.41050684452056885
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.3963133692741394
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.38527029752731323
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.38030433654785156
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.28170353174209595
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.26625120639801025
+        },
+        {
+          "id": "code/api_scaling",
+          "score": 0.23203706741333008
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.19919204711914062
+        },
+        {
+          "id": "meeting/authentication",
+          "score": 0.19730722904205322
+        },
+        {
+          "id": "code/storage",
+          "score": 0.19470012187957764
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.18431472778320312
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.16690820455551147
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.16358554363250732
+        },
+        {
+          "id": "org/directory",
+          "score": 0.16302376985549927
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.13281285762786865
+        },
+        {
+          "id": "code/authentication",
+          "score": 0.12365859746932983
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.12085151672363281
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.11844426393508911
+        },
+        {
+          "id": "code/reliability",
+          "score": 0.11027753353118896
+        },
+        {
+          "id": "code/authorization",
+          "score": 0.07058107852935791
+        }
+      ],
+      "restricted_vector": [
+        {
+          "id": "adr/capacity",
+          "score": 0.5346123576164246
+        },
+        {
+          "id": "code/compute",
+          "score": 0.4939635396003723
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.481093168258667
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.45847976207733154
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.42022037506103516
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.3963133692741394
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.38527029752731323
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.38030433654785156
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.28170353174209595
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.26625120639801025
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.18431472778320312
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.16690820455551147
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.16358554363250732
+        },
+        {
+          "id": "org/directory",
+          "score": 0.16302376985549927
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.13281285762786865
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.11844426393508911
+        }
+      ],
+      "minmax": [
+        {
+          "id": "meeting/compute",
+          "score": 0.8625651698289722
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.7826086956521738
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.6748304678097228
+        },
+        {
+          "id": "code/compute",
+          "score": 0.5163803725212867
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.48601630696786424
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.47274874523680804
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.4450433225094883
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.4302705667762377
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.31826968746466533
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.1993199501889497
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.19614582459079177
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.10170466187945587
+        },
+        {
+          "id": "org/directory",
+          "score": 0.09703775593569249
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.06074122974072252
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.054234431210364954
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.0
+        }
+      ],
+      "rrf": [
+        {
+          "id": "adr/capacity",
+          "score": 0.03252247488101534
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.03177805800756621
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.03149801587301587
+        },
+        {
+          "id": "code/compute",
+          "score": 0.030834914611005692
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.030536130536130537
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.03007688828584351
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.029957522915269395
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.029631255487269532
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.029513888888888888
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.028381642512077296
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.027984344422700584
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.027650648360030512
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.02761904761904762
+        },
+        {
+          "id": "org/directory",
+          "score": 0.027598020555767037
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.027212143650499815
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.02649122807017544
+        }
+      ]
+    },
+    "contributions": {
+      "meeting/compute": {
+        "graph_rank": 1,
+        "semantic_rank": 5,
+        "graph_scaled": 1.0,
+        "semantic_scaled": 0.7251303396579445
+      },
+      "adr/capacity": {
+        "graph_rank": 2,
+        "semantic_rank": 1,
+        "graph_scaled": 0.5652173913043478,
+        "semantic_scaled": 1.0
+      },
+      "org/ownership": {
+        "graph_rank": 3,
+        "semantic_rank": 11,
+        "graph_scaled": 0.4782608695652174,
+        "semantic_scaled": 0.1582785053641132
+      },
+      "wiki/compute": {
+        "graph_rank": 4,
+        "semantic_rank": 3,
+        "graph_scaled": 0.4782608695652174,
+        "semantic_scaled": 0.871400066054228
+      },
+      "meeting/api_scaling": {
+        "graph_rank": 5,
+        "semantic_rank": 6,
+        "graph_scaled": 0.30434782608695654,
+        "semantic_scaled": 0.6676847878487719
+      },
+      "meeting/upload_retries": {
+        "graph_rank": 6,
+        "semantic_rank": 7,
+        "graph_scaled": 0.30434782608695654,
+        "semantic_scaled": 0.6411496643866595
+      },
+      "wiki/upload_retries": {
+        "graph_rank": 7,
+        "semantic_rank": 8,
+        "graph_scaled": 0.2608695652173913,
+        "semantic_scaled": 0.6292170798015853
+      },
+      "code/compute": {
+        "graph_rank": 8,
+        "semantic_rank": 2,
+        "graph_scaled": 0.13043478260869565,
+        "semantic_scaled": 0.9023259624338777
+      },
+      "meeting/reliability": {
+        "graph_rank": 9,
+        "semantic_rank": 12,
+        "graph_scaled": 0.08695652173913043,
+        "semantic_scaled": 0.11645280201978132
+      },
+      "meeting/storage": {
+        "graph_rank": 10,
+        "semantic_rank": 15,
+        "graph_scaled": 0.08695652173913043,
+        "semantic_scaled": 0.034525937742314605
+      },
+      "org/directory": {
+        "graph_rank": 11,
+        "semantic_rank": 14,
+        "graph_scaled": 0.08695652173913043,
+        "semantic_scaled": 0.10711899013225454
+      },
+      "postmortem/uploads": {
+        "graph_rank": 12,
+        "semantic_rank": 4,
+        "graph_scaled": 0.043478260869565216,
+        "semantic_scaled": 0.8170628726829102
+      },
+      "wiki/reliability": {
+        "graph_rank": 13,
+        "semantic_rank": 10,
+        "graph_scaled": 0.043478260869565216,
+        "semantic_scaled": 0.35516163950833424
+      },
+      "code/upload_retries": {
+        "graph_rank": 14,
+        "semantic_rank": 13,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.10846886242072991
+      },
+      "meeting/authorization": {
+        "graph_rank": 15,
+        "semantic_rank": 16,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.0
+      },
+      "wiki/storage": {
+        "graph_rank": 16,
+        "semantic_rank": 9,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.39229164918158355
+      }
+    }
+  },
+  {
+    "id": 6,
+    "question": "Who participated in the API scaling review and what constraints did they identify?",
+    "seeds": [
+      "API scaling review",
+      "API team",
+      "Export API",
+      "API availability"
+    ],
+    "rankings": {
+      "graph": [
+        {
+          "id": "meeting/api_scaling",
+          "score": 15.0
+        },
+        {
+          "id": "org/ownership",
+          "score": 6.0
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 6.0
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 3.0
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 3.0
+        },
+        {
+          "id": "org/directory",
+          "score": 3.0
+        },
+        {
+          "id": "adr/capacity",
+          "score": 2.0
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 2.0
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 2.0
+        },
+        {
+          "id": "meeting/compute",
+          "score": 1.5
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 1.0
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.5
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.5
+        }
+      ],
+      "vector": [
+        {
+          "id": "adr/capacity",
+          "score": 0.5161324143409729
+        },
+        {
+          "id": "code/api_scaling",
+          "score": 0.34709304571151733
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.3423836827278137
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.33975082635879517
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.3333713412284851
+        },
+        {
+          "id": "meeting/authentication",
+          "score": 0.28256189823150635
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.27539098262786865
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.25959110260009766
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.2573007345199585
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.25258105993270874
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.25037217140197754
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.24691146612167358
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.24507904052734375
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.1970575451850891
+        },
+        {
+          "id": "org/directory",
+          "score": 0.19146442413330078
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.18194186687469482
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.17649352550506592
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.17468976974487305
+        },
+        {
+          "id": "code/compute",
+          "score": 0.17009949684143066
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.16271167993545532
+        },
+        {
+          "id": "code/reliability",
+          "score": 0.0601041316986084
+        },
+        {
+          "id": "code/authentication",
+          "score": 0.05285370349884033
+        },
+        {
+          "id": "code/authorization",
+          "score": 0.05123710632324219
+        },
+        {
+          "id": "code/storage",
+          "score": 0.03807985782623291
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.0010260343551635742
+        }
+      ],
+      "restricted_vector": [
+        {
+          "id": "adr/capacity",
+          "score": 0.5161324143409729
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.33975082635879517
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.3333713412284851
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.27539098262786865
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.25959110260009766
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.2573007345199585
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.25258105993270874
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.25037217140197754
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.24691146612167358
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.24507904052734375
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.1970575451850891
+        },
+        {
+          "id": "org/directory",
+          "score": 0.19146442413330078
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.17468976974487305
+        }
+      ],
+      "minmax": [
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.7323692924639218
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.5517241379310345
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.29343538757469945
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.29273144583262123
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.22240997881279373
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.20718031050944435
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.1919665278101939
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.1819470758006912
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.17605150915857445
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.13130342079900398
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.1108274008166597
+        },
+        {
+          "id": "org/directory",
+          "score": 0.11077127750107926
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.0
+        }
+      ],
+      "rrf": [
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.032266458495966696
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.03131881575727918
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.030834914611005692
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.030536130536130537
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.03021353930031804
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.030158730158730156
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.030117753623188408
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.029910714285714284
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.029877369007803793
+        },
+        {
+          "id": "org/directory",
+          "score": 0.02904040404040404
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.02900988017658188
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.028404512489927477
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.02758751902587519
+        }
+      ]
+    },
+    "contributions": {
+      "meeting/api_scaling": {
+        "graph_rank": 1,
+        "semantic_rank": 3,
+        "graph_scaled": 1.0,
+        "semantic_scaled": 0.4647385849278436
+      },
+      "org/ownership": {
+        "graph_rank": 2,
+        "semantic_rank": 11,
+        "graph_scaled": 0.3793103448275862,
+        "semantic_scaled": 0.06550961279800127
+      },
+      "wiki/reliability": {
+        "graph_rank": 3,
+        "semantic_rank": 10,
+        "graph_scaled": 0.3793103448275862,
+        "semantic_scaled": 0.20615254683765627
+      },
+      "meeting/reliability": {
+        "graph_rank": 4,
+        "semantic_rank": 9,
+        "graph_scaled": 0.1724137931034483,
+        "semantic_scaled": 0.21151926251693956
+      },
+      "meeting/upload_retries": {
+        "graph_rank": 5,
+        "semantic_rank": 6,
+        "graph_scaled": 0.1724137931034483,
+        "semantic_scaled": 0.2419468279154404
+      },
+      "org/directory": {
+        "graph_rank": 6,
+        "semantic_rank": 12,
+        "graph_scaled": 0.1724137931034483,
+        "semantic_scaled": 0.049128761898710245
+      },
+      "adr/capacity": {
+        "graph_rank": 7,
+        "semantic_rank": 1,
+        "graph_scaled": 0.10344827586206896,
+        "semantic_scaled": 1.0
+      },
+      "wiki/api_scaling": {
+        "graph_rank": 8,
+        "semantic_rank": 2,
+        "graph_scaled": 0.10344827586206896,
+        "semantic_scaled": 0.4834224992873299
+      },
+      "wiki/authentication": {
+        "graph_rank": 9,
+        "semantic_rank": 5,
+        "graph_scaled": 0.10344827586206896,
+        "semantic_scaled": 0.24865474245507996
+      },
+      "meeting/compute": {
+        "graph_rank": 10,
+        "semantic_rank": 4,
+        "graph_scaled": 0.06896551724137931,
+        "semantic_scaled": 0.29492863436000305
+      },
+      "postmortem/uploads": {
+        "graph_rank": 11,
+        "semantic_rank": 7,
+        "graph_scaled": 0.034482758620689655,
+        "semantic_scaled": 0.22812408297731832
+      },
+      "meeting/authorization": {
+        "graph_rank": 12,
+        "semantic_rank": 13,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.0
+      },
+      "wiki/authorization": {
+        "graph_rank": 13,
+        "semantic_rank": 8,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.2216548016333194
+      }
+    }
+  },
+  {
+    "id": 7,
+    "question": "Which services directly depend on object storage and how did the June slowdown affect customers?",
+    "seeds": [
+      "Object storage",
+      "June slowdown",
+      "Object lifecycle",
+      "Storage team",
+      "Download service",
+      "Membership service"
+    ],
+    "rankings": {
+      "graph": [
+        {
+          "id": "org/ownership",
+          "score": 12.0
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 11.0
+        },
+        {
+          "id": "org/directory",
+          "score": 4.5
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 4.0
+        },
+        {
+          "id": "wiki/storage",
+          "score": 3.0
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 2.0
+        },
+        {
+          "id": "meeting/compute",
+          "score": 1.5
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 1.5
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 1.5
+        },
+        {
+          "id": "adr/capacity",
+          "score": 1.0
+        },
+        {
+          "id": "meeting/storage",
+          "score": 1.0
+        },
+        {
+          "id": "wiki/compute",
+          "score": 1.0
+        },
+        {
+          "id": "code/storage",
+          "score": 0.5
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.5
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.5
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.5
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.5
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.5
+        }
+      ],
+      "vector": [
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.4227302074432373
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.39513373374938965
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.31813663244247437
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.29820185899734497
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.2981278896331787
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.27855926752090454
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.2747631072998047
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.25039583444595337
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.21440482139587402
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.2125963568687439
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.2050248384475708
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.2004086971282959
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.1917436122894287
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.1555013656616211
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.11409527063369751
+        },
+        {
+          "id": "code/api_scaling",
+          "score": 0.10816550254821777
+        },
+        {
+          "id": "code/reliability",
+          "score": 0.09140479564666748
+        },
+        {
+          "id": "org/directory",
+          "score": 0.08350259065628052
+        },
+        {
+          "id": "meeting/authentication",
+          "score": 0.08303439617156982
+        },
+        {
+          "id": "code/storage",
+          "score": 0.06953310966491699
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.046095967292785645
+        },
+        {
+          "id": "code/compute",
+          "score": 0.03236323595046997
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.01886880397796631
+        },
+        {
+          "id": "code/authorization",
+          "score": -0.04133725166320801
+        },
+        {
+          "id": "code/authentication",
+          "score": -0.08362269401550293
+        }
+      ],
+      "restricted_vector": [
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.4227302074432373
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.39513373374938965
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.31813663244247437
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.2981278896331787
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.27855926752090454
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.2747631072998047
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.25039583444595337
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.21440482139587402
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.2125963568687439
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.2050248384475708
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.2004086971282959
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.1917436122894287
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.1555013656616211
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.11409527063369751
+        },
+        {
+          "id": "org/directory",
+          "score": 0.08350259065628052
+        },
+        {
+          "id": "code/storage",
+          "score": 0.06953310966491699
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.046095967292785645
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.01886880397796631
+        }
+      ],
+      "minmax": [
+        {
+          "id": "postmortem/uploads",
+          "score": 0.9223559665942871
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.8705080825955219
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.6521739130434783
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.39533734222080136
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.3892145496793803
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.34324851622246116
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.3385486857997871
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.2833223648474744
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.27924478638114464
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.27394845791280964
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.26382220118645733
+        },
+        {
+          "id": "org/directory",
+          "score": 0.2539328053615875
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.22475519026162727
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.16915773643049323
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.11789498307916413
+        },
+        {
+          "id": "code/storage",
+          "score": 0.0627248670611172
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.03370854837971743
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.0
+        }
+      ],
+      "rrf": [
+        {
+          "id": "org/ownership",
+          "score": 0.032266458495966696
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.03225806451612903
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.032018442622950824
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.03055037313432836
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.030309988518943745
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.02967032967032967
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.029236022193768675
+        },
+        {
+          "id": "org/directory",
+          "score": 0.029206349206349208
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.02919863597612958
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.02904040404040404
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.02877846790890269
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.028594771241830064
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.027242401779095628
+        },
+        {
+          "id": "code/storage",
+          "score": 0.026856524873828405
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.02684684684684685
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.02668564312399929
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.026334026334026334
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.025807525807525808
+        }
+      ]
+    },
+    "contributions": {
+      "org/ownership": {
+        "graph_rank": 1,
+        "semantic_rank": 3,
+        "graph_scaled": 1.0,
+        "semantic_scaled": 0.7410161651910439
+      },
+      "postmortem/uploads": {
+        "graph_rank": 2,
+        "semantic_rank": 2,
+        "graph_scaled": 0.9130434782608695,
+        "semantic_scaled": 0.9316684549277046
+      },
+      "org/directory": {
+        "graph_rank": 3,
+        "semantic_rank": 15,
+        "graph_scaled": 0.34782608695652173,
+        "semantic_scaled": 0.16003952376665334
+      },
+      "meeting/upload_retries": {
+        "graph_rank": 4,
+        "semantic_rank": 1,
+        "graph_scaled": 0.30434782608695654,
+        "semantic_scaled": 1.0
+      },
+      "wiki/storage": {
+        "graph_rank": 5,
+        "semantic_rank": 7,
+        "graph_scaled": 0.21739130434782608,
+        "semantic_scaled": 0.5732833800937767
+      },
+      "wiki/authorization": {
+        "graph_rank": 6,
+        "semantic_rank": 12,
+        "graph_scaled": 0.13043478260869565,
+        "semantic_scaled": 0.42805479015359366
+      },
+      "meeting/compute": {
+        "graph_rank": 7,
+        "semantic_rank": 4,
+        "graph_scaled": 0.08695652173913043,
+        "semantic_scaled": 0.6914725776196302
+      },
+      "wiki/reliability": {
+        "graph_rank": 8,
+        "semantic_rank": 9,
+        "graph_scaled": 0.08695652173913043,
+        "semantic_scaled": 0.4796882079558184
+      },
+      "wiki/upload_retries": {
+        "graph_rank": 9,
+        "semantic_rank": 10,
+        "graph_scaled": 0.08695652173913043,
+        "semantic_scaled": 0.46094039408648885
+      },
+      "adr/capacity": {
+        "graph_rank": 10,
+        "semantic_rank": 5,
+        "graph_scaled": 0.043478260869565216,
+        "semantic_scaled": 0.6430187715753571
+      },
+      "meeting/storage": {
+        "graph_rank": 11,
+        "semantic_rank": 6,
+        "graph_scaled": 0.043478260869565216,
+        "semantic_scaled": 0.633619110730009
+      },
+      "wiki/compute": {
+        "graph_rank": 12,
+        "semantic_rank": 8,
+        "graph_scaled": 0.043478260869565216,
+        "semantic_scaled": 0.48416614150334947
+      },
+      "code/storage": {
+        "graph_rank": 13,
+        "semantic_rank": 16,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.1254497341222344
+      },
+      "code/upload_retries": {
+        "graph_rank": 14,
+        "semantic_rank": 18,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.0
+      },
+      "meeting/authorization": {
+        "graph_rank": 15,
+        "semantic_rank": 14,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.23578996615832826
+      },
+      "meeting/reliability": {
+        "graph_rank": 16,
+        "semantic_rank": 11,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.44951038052325454
+      },
+      "wiki/api_scaling": {
+        "graph_rank": 17,
+        "semantic_rank": 13,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.33831547286098645
+      },
+      "wiki/authentication": {
+        "graph_rank": 18,
+        "semantic_rank": 17,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.06741709675943486
+      }
+    }
+  },
+  {
+    "id": 8,
+    "question": "What incident led to changes in retry strategy and who proposed the changes?",
+    "seeds": [
+      "Retry strategy",
+      "Incident command",
+      "Incident triage",
+      "retry_delay"
+    ],
+    "rankings": {
+      "graph": [
+        {
+          "id": "wiki/upload_retries",
+          "score": 9.0
+        },
+        {
+          "id": "org/directory",
+          "score": 4.5
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 4.5
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 4.0
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 3.0
+        },
+        {
+          "id": "meeting/compute",
+          "score": 1.5
+        },
+        {
+          "id": "org/ownership",
+          "score": 1.5
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 1.0
+        },
+        {
+          "id": "wiki/compute",
+          "score": 1.0
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.5
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.5
+        },
+        {
+          "id": "meeting/authentication",
+          "score": 0.5
+        }
+      ],
+      "vector": [
+        {
+          "id": "code/upload_retries",
+          "score": 0.42507708072662354
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.33773863315582275
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.31909090280532837
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.2655796408653259
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.2492823600769043
+        },
+        {
+          "id": "org/directory",
+          "score": 0.2120269536972046
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.21123558282852173
+        },
+        {
+          "id": "meeting/authentication",
+          "score": 0.1981351375579834
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.18535107374191284
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.16881990432739258
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.1647801399230957
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.1638089418411255
+        },
+        {
+          "id": "code/compute",
+          "score": 0.1391027569770813
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.13682818412780762
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.11526894569396973
+        },
+        {
+          "id": "code/storage",
+          "score": 0.10412049293518066
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.10141420364379883
+        },
+        {
+          "id": "code/api_scaling",
+          "score": 0.09092235565185547
+        },
+        {
+          "id": "code/authentication",
+          "score": 0.08772218227386475
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.07562506198883057
+        },
+        {
+          "id": "code/reliability",
+          "score": 0.07322800159454346
+        },
+        {
+          "id": "code/authorization",
+          "score": 0.0719754695892334
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.040618717670440674
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.03690922260284424
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.02373361587524414
+        }
+      ],
+      "restricted_vector": [
+        {
+          "id": "code/upload_retries",
+          "score": 0.42507708072662354
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.33773863315582275
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.31909090280532837
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.2655796408653259
+        },
+        {
+          "id": "org/directory",
+          "score": 0.2120269536972046
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.21123558282852173
+        },
+        {
+          "id": "meeting/authentication",
+          "score": 0.1981351375579834
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.18535107374191284
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.16881990432739258
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.1638089418411255
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.10141420364379883
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.03690922260284424
+        }
+      ],
+      "minmax": [
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.8634789361056548
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.6470588235294118
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.6227932423904705
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.5004332971741261
+        },
+        {
+          "id": "org/directory",
+          "score": 0.4608637100661698
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.25396199030710687
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.250031853378317
+        },
+        {
+          "id": "meeting/authentication",
+          "score": 0.20767550890796233
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.16991448282470176
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.16345984936987668
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.11250079396340679
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.058823529411764705
+        }
+      ],
+      "rrf": [
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.032266458495966696
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.03200204813108039
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.03177805800756621
+        },
+        {
+          "id": "org/directory",
+          "score": 0.0315136476426799
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.03125
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.029857397504456328
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.029857397504456328
+        },
+        {
+          "id": "meeting/authentication",
+          "score": 0.028814262023217248
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.028814262023217248
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.028577260665441927
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.028577260665441927
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.02857142857142857
+        }
+      ]
+    },
+    "contributions": {
+      "wiki/upload_retries": {
+        "graph_rank": 1,
+        "semantic_rank": 3,
+        "graph_scaled": 1.0,
+        "semantic_scaled": 0.7269578722113097
+      },
+      "org/directory": {
+        "graph_rank": 2,
+        "semantic_rank": 5,
+        "graph_scaled": 0.47058823529411764,
+        "semantic_scaled": 0.45113918483822185
+      },
+      "postmortem/uploads": {
+        "graph_rank": 3,
+        "semantic_rank": 2,
+        "graph_scaled": 0.47058823529411764,
+        "semantic_scaled": 0.7749982494868233
+      },
+      "meeting/upload_retries": {
+        "graph_rank": 4,
+        "semantic_rank": 4,
+        "graph_scaled": 0.4117647058823529,
+        "semantic_scaled": 0.5891018884658994
+      },
+      "code/upload_retries": {
+        "graph_rank": 5,
+        "semantic_rank": 1,
+        "graph_scaled": 0.29411764705882354,
+        "semantic_scaled": 1.0
+      },
+      "meeting/compute": {
+        "graph_rank": 6,
+        "semantic_rank": 8,
+        "graph_scaled": 0.11764705882352941,
+        "semantic_scaled": 0.3824166479331046
+      },
+      "org/ownership": {
+        "graph_rank": 7,
+        "semantic_rank": 12,
+        "graph_scaled": 0.11764705882352941,
+        "semantic_scaled": 0.0
+      },
+      "meeting/reliability": {
+        "graph_rank": 8,
+        "semantic_rank": 6,
+        "graph_scaled": 0.058823529411764705,
+        "semantic_scaled": 0.449100451202449
+      },
+      "wiki/compute": {
+        "graph_rank": 9,
+        "semantic_rank": 11,
+        "graph_scaled": 0.058823529411764705,
+        "semantic_scaled": 0.16617805851504888
+      },
+      "adr/capacity": {
+        "graph_rank": 10,
+        "semantic_rank": 10,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.32691969873975335
+      },
+      "meeting/api_scaling": {
+        "graph_rank": 11,
+        "semantic_rank": 9,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.3398289656494035
+      },
+      "meeting/authentication": {
+        "graph_rank": 12,
+        "semantic_rank": 7,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.41535101781592465
+      }
+    }
+  },
+  {
+    "id": 9,
+    "question": "Why was the filter release postponed despite the API meeting its availability objective?",
+    "seeds": [
+      "API availability",
+      "Filter release",
+      "API team",
+      "Export API",
+      "Release policy",
+      "API scaling review"
+    ],
+    "rankings": {
+      "graph": [
+        {
+          "id": "meeting/reliability",
+          "score": 12.0
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 10.0
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 6.0
+        },
+        {
+          "id": "org/ownership",
+          "score": 6.0
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 4.0
+        },
+        {
+          "id": "org/directory",
+          "score": 3.0
+        },
+        {
+          "id": "adr/capacity",
+          "score": 2.0
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 2.0
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 2.0
+        },
+        {
+          "id": "meeting/compute",
+          "score": 1.5
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 1.0
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.5
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.5
+        }
+      ],
+      "vector": [
+        {
+          "id": "meeting/reliability",
+          "score": 0.587480217218399
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.35453712940216064
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.34534692764282227
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.3000756502151489
+        },
+        {
+          "id": "meeting/authentication",
+          "score": 0.29912763833999634
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.27017414569854736
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.2662156820297241
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.2623920440673828
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.25511133670806885
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.24947285652160645
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.2430098056793213
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.2396569848060608
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.22075408697128296
+        },
+        {
+          "id": "code/reliability",
+          "score": 0.19452118873596191
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.18573951721191406
+        },
+        {
+          "id": "code/api_scaling",
+          "score": 0.17539483308792114
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.17265772819519043
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.17184233665466309
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.17096656560897827
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.16852378845214844
+        },
+        {
+          "id": "code/authorization",
+          "score": 0.16491985321044922
+        },
+        {
+          "id": "code/storage",
+          "score": 0.1434166431427002
+        },
+        {
+          "id": "org/directory",
+          "score": 0.13770925998687744
+        },
+        {
+          "id": "code/compute",
+          "score": 0.03999173641204834
+        },
+        {
+          "id": "code/authentication",
+          "score": 0.005006611347198486
+        }
+      ],
+      "restricted_vector": [
+        {
+          "id": "meeting/reliability",
+          "score": 0.587480217218399
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.34534692764282227
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.3000756502151489
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.27017414569854736
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.2662156820297241
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.2623920440673828
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.24947285652160645
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.2430098056793213
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.2396569848060608
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.18573951721191406
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.17265772819519043
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.17096656560897827
+        },
+        {
+          "id": "org/directory",
+          "score": 0.13770925998687744
+        }
+      ],
+      "minmax": [
+        {
+          "id": "meeting/reliability",
+          "score": 1.0
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.6438694846064309
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.41962940611202326
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.295031538660129
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.2761018144230481
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.21247554968681875
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.20382436678356308
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.13879931851428984
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.12424501264228828
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.11333293444145762
+        },
+        {
+          "id": "org/directory",
+          "score": 0.10869565217391304
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.10406879738827057
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.09687239009555794
+        }
+      ],
+      "rrf": [
+        {
+          "id": "meeting/reliability",
+          "score": 0.03278688524590164
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.03225806451612903
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.031746031746031744
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.03076923076923077
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.030330882352941176
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.03007688828584351
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.029513888888888888
+        },
+        {
+          "id": "org/directory",
+          "score": 0.028850145288501453
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.028814262023217248
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 0.028790389395194696
+        },
+        {
+          "id": "wiki/authentication",
+          "score": 0.028577260665441927
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.02857142857142857
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.02819138376017471
+        }
+      ]
+    },
+    "contributions": {
+      "meeting/reliability": {
+        "graph_rank": 1,
+        "semantic_rank": 1,
+        "graph_scaled": 1.0,
+        "semantic_scaled": 1.0
+      },
+      "wiki/reliability": {
+        "graph_rank": 2,
+        "semantic_rank": 2,
+        "graph_scaled": 0.8260869565217391,
+        "semantic_scaled": 0.4616520126911227
+      },
+      "meeting/api_scaling": {
+        "graph_rank": 3,
+        "semantic_rank": 3,
+        "graph_scaled": 0.4782608695652174,
+        "semantic_scaled": 0.36099794265882906
+      },
+      "org/ownership": {
+        "graph_rank": 4,
+        "semantic_rank": 12,
+        "graph_scaled": 0.4782608695652174,
+        "semantic_scaled": 0.07394275928087879
+      },
+      "meeting/upload_retries": {
+        "graph_rank": 5,
+        "semantic_rank": 5,
+        "graph_scaled": 0.30434782608695654,
+        "semantic_scaled": 0.28571525123330144
+      },
+      "org/directory": {
+        "graph_rank": 6,
+        "semantic_rank": 13,
+        "graph_scaled": 0.21739130434782608,
+        "semantic_scaled": 0.0
+      },
+      "adr/capacity": {
+        "graph_rank": 7,
+        "semantic_rank": 6,
+        "graph_scaled": 0.13043478260869565,
+        "semantic_scaled": 0.2772139509584305
+      },
+      "wiki/api_scaling": {
+        "graph_rank": 8,
+        "semantic_rank": 4,
+        "graph_scaled": 0.13043478260869565,
+        "semantic_scaled": 0.29451631676494183
+      },
+      "wiki/authentication": {
+        "graph_rank": 9,
+        "semantic_rank": 11,
+        "graph_scaled": 0.13043478260869565,
+        "semantic_scaled": 0.07770281216784548
+      },
+      "meeting/compute": {
+        "graph_rank": 10,
+        "semantic_rank": 10,
+        "graph_scaled": 0.08695652173913043,
+        "semantic_scaled": 0.10678825845198545
+      },
+      "postmortem/uploads": {
+        "graph_rank": 11,
+        "semantic_rank": 8,
+        "graph_scaled": 0.043478260869565216,
+        "semantic_scaled": 0.23412037615901446
+      },
+      "meeting/authorization": {
+        "graph_rank": 12,
+        "semantic_rank": 7,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.24849002528457656
+      },
+      "wiki/authorization": {
+        "graph_rank": 13,
+        "semantic_rank": 9,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.22666586888291523
+      }
+    }
+  },
+  {
+    "id": 10,
+    "question": "Which scaling and retry decisions were influenced by storage performance, and who contributed to them?",
+    "seeds": [
+      "Storage team",
+      "Object storage",
+      "Retry strategy",
+      "retry_delay",
+      "Storage load test",
+      "API scaling review"
+    ],
+    "rankings": {
+      "graph": [
+        {
+          "id": "meeting/api_scaling",
+          "score": 6.0
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 6.0
+        },
+        {
+          "id": "org/ownership",
+          "score": 4.5
+        },
+        {
+          "id": "postmortem/uploads",
+          "score": 4.5
+        },
+        {
+          "id": "adr/capacity",
+          "score": 3.0
+        },
+        {
+          "id": "meeting/compute",
+          "score": 3.0
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 3.0
+        },
+        {
+          "id": "org/directory",
+          "score": 3.0
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 2.0
+        },
+        {
+          "id": "wiki/storage",
+          "score": 2.0
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 1.5
+        },
+        {
+          "id": "meeting/storage",
+          "score": 1.0
+        },
+        {
+          "id": "wiki/compute",
+          "score": 1.0
+        },
+        {
+          "id": "code/storage",
+          "score": 0.5
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.5
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.5
+        }
+      ],
+      "vector": [
+        {
+          "id": "postmortem/uploads",
+          "score": 0.4248490333557129
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.3986932039260864
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.37916237115859985
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.3504489064216614
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.3044387102127075
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.3021184802055359
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.2603253722190857
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.236436128616333
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.23551058769226074
+        },
+        {
+          "id": "code/api_scaling",
+          "score": 0.23130881786346436
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.21822047233581543
+        },
+        {
+          "id": "code/compute",
+          "score": 0.21565932035446167
+        },
+        {
+          "id": "wiki/api_scaling",
+          "score": 0.20548653602600098
+        },
+        {
+          "id": "wiki/reliability",
+          "score": 0.19187432527542114
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.16650688648223877
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.15685486793518066
+        },
+        {
+          "id": "code/storage",
+          "score": 0.12907063961029053
+        },
+        {
+          "id": "code/reliability",
+          "score": 0.10845118761062622
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.10796785354614258
+        },
+        {
+          "id": "org/directory",
+          "score": 0.06115347146987915
+        },
+        {
+          "id": "meeting/authentication",
+          "score": 0.029800593852996826
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.021871566772460938
+        },
+        {
+          "id": "code/authorization",
+          "score": -0.010039091110229492
+        },
+        {
+          "id": "wiki/authentication",
+          "score": -0.034813523292541504
+        },
+        {
+          "id": "code/authentication",
+          "score": -0.07794833183288574
+        }
+      ],
+      "restricted_vector": [
+        {
+          "id": "postmortem/uploads",
+          "score": 0.4248490333557129
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.3986932039260864
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.37916237115859985
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.3504489064216614
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.3044387102127075
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.3021184802055359
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.2603253722190857
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.236436128616333
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.23551058769226074
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.21822047233581543
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.16650688648223877
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.15685486793518066
+        },
+        {
+          "id": "code/storage",
+          "score": 0.12907063961029053
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.10796785354614258
+        },
+        {
+          "id": "org/directory",
+          "score": 0.06115347146987915
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.021871566772460938
+        }
+      ],
+      "minmax": [
+        {
+          "id": "postmortem/uploads",
+          "score": 0.8636363636363636
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.8505991858999769
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.8477203276515937
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.6948195114001434
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.6705863539818344
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.6349597158717771
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.5311188066464039
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.40143927785197214
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.3799863223020701
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.3413194823558773
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.3116785649550809
+        },
+        {
+          "id": "org/directory",
+          "score": 0.2760123069699246
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.27036741265609276
+        },
+        {
+          "id": "code/storage",
+          "score": 0.13300876814123688
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.10682518740274877
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.0
+        }
+      ],
+      "rrf": [
+        {
+          "id": "postmortem/uploads",
+          "score": 0.032018442622950824
+        },
+        {
+          "id": "meeting/api_scaling",
+          "score": 0.03177805800756621
+        },
+        {
+          "id": "adr/capacity",
+          "score": 0.0315136476426799
+        },
+        {
+          "id": "wiki/upload_retries",
+          "score": 0.03128054740957967
+        },
+        {
+          "id": "meeting/upload_retries",
+          "score": 0.030798389007344232
+        },
+        {
+          "id": "meeting/compute",
+          "score": 0.030776515151515152
+        },
+        {
+          "id": "org/ownership",
+          "score": 0.02976190476190476
+        },
+        {
+          "id": "code/upload_retries",
+          "score": 0.028985507246376812
+        },
+        {
+          "id": "wiki/compute",
+          "score": 0.02862400327131466
+        },
+        {
+          "id": "meeting/storage",
+          "score": 0.028594771241830064
+        },
+        {
+          "id": "wiki/storage",
+          "score": 0.02857142857142857
+        },
+        {
+          "id": "meeting/reliability",
+          "score": 0.028169014084507043
+        },
+        {
+          "id": "org/directory",
+          "score": 0.02803921568627451
+        },
+        {
+          "id": "code/storage",
+          "score": 0.027212143650499815
+        },
+        {
+          "id": "wiki/authorization",
+          "score": 0.02667140825035562
+        },
+        {
+          "id": "meeting/authorization",
+          "score": 0.02649122807017544
+        }
+      ]
+    },
+    "contributions": {
+      "meeting/api_scaling": {
+        "graph_rank": 1,
+        "semantic_rank": 5,
+        "graph_scaled": 1.0,
+        "semantic_scaled": 0.7011983717999538
+      },
+      "wiki/upload_retries": {
+        "graph_rank": 2,
+        "semantic_rank": 6,
+        "graph_scaled": 1.0,
+        "semantic_scaled": 0.6954406553031872
+      },
+      "org/ownership": {
+        "graph_rank": 3,
+        "semantic_rank": 12,
+        "graph_scaled": 0.7272727272727273,
+        "semantic_scaled": 0.33496488602008034
+      },
+      "postmortem/uploads": {
+        "graph_rank": 4,
+        "semantic_rank": 1,
+        "graph_scaled": 0.7272727272727273,
+        "semantic_scaled": 1.0
+      },
+      "adr/capacity": {
+        "graph_rank": 5,
+        "semantic_rank": 2,
+        "graph_scaled": 0.45454545454545453,
+        "semantic_scaled": 0.9350935682548323
+      },
+      "meeting/compute": {
+        "graph_rank": 6,
+        "semantic_rank": 4,
+        "graph_scaled": 0.45454545454545453,
+        "semantic_scaled": 0.8153739771980997
+      },
+      "meeting/upload_retries": {
+        "graph_rank": 7,
+        "semantic_rank": 3,
+        "graph_scaled": 0.45454545454545453,
+        "semantic_scaled": 0.8866272534182144
+      },
+      "org/directory": {
+        "graph_rank": 8,
+        "semantic_rank": 15,
+        "graph_scaled": 0.45454545454545453,
+        "semantic_scaled": 0.09747915939439478
+      },
+      "code/upload_retries": {
+        "graph_rank": 9,
+        "semantic_rank": 9,
+        "graph_scaled": 0.2727272727272727,
+        "semantic_scaled": 0.5301512829766716
+      },
+      "wiki/storage": {
+        "graph_rank": 10,
+        "semantic_rank": 10,
+        "graph_scaled": 0.2727272727272727,
+        "semantic_scaled": 0.4872453718768674
+      },
+      "meeting/reliability": {
+        "graph_rank": 11,
+        "semantic_rank": 11,
+        "graph_scaled": 0.18181818181818182,
+        "semantic_scaled": 0.3589166434940037
+      },
+      "meeting/storage": {
+        "graph_rank": 12,
+        "semantic_rank": 8,
+        "graph_scaled": 0.09090909090909091,
+        "semantic_scaled": 0.5324480390010708
+      },
+      "wiki/compute": {
+        "graph_rank": 13,
+        "semantic_rank": 7,
+        "graph_scaled": 0.09090909090909091,
+        "semantic_scaled": 0.5917298738026636
+      },
+      "code/storage": {
+        "graph_rank": 14,
+        "semantic_rank": 13,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.26601753628247377
+      },
+      "meeting/authorization": {
+        "graph_rank": 15,
+        "semantic_rank": 16,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.0
+      },
+      "wiki/authorization": {
+        "graph_rank": 16,
+        "semantic_rank": 14,
+        "graph_scaled": 0.0,
+        "semantic_scaled": 0.21365037480549753
+      }
+    }
+  }
+]

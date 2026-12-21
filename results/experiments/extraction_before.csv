@@ -1,0 +1,6 @@
+approved,source,digest,subject,predicate,object,quote
+,meeting/upload_retries,f856d7ebe6a06c5392854ea524ff73718808291c6b487a856e8a65eb10b8a7fd,object store,BLOCKED_BY,503s,At 08:12 UTC the object store began returning 503s.
+,meeting/upload_retries,f856d7ebe6a06c5392854ea524ff73718808291c6b487a856e8a65eb10b8a7fd,affected worker,RECOMMENDED,two seconds later,Every affected worker retried exactly two seconds later.
+,meeting/upload_retries,f856d7ebe6a06c5392854ea524ff73718808291c6b487a856e8a65eb10b8a7fd,Cole,PROPOSED,Forge ceiling from 40 to 60,We nearly raised the Forge ceiling from 40 to 60 because the queue was growing.
+,meeting/upload_retries,f856d7ebe6a06c5392854ea524ff73718808291c6b487a856e8a65eb10b8a7fd,Uma,AFFECTED,write latency recovered at 08:24,We paused replays and write latency recovered at 08:24.
+,meeting/upload_retries,f856d7ebe6a06c5392854ea524ff73718808291c6b487a856e8a65eb10b8a7fd,Eli,PROPOSED,accepted exports finish separately from API availability,Let's track how quickly accepted exports finish separately from API availability.

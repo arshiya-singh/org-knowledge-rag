@@ -1,0 +1,50 @@
+source	subject	predicate	object
+wiki/compute	Forge	LIMITED_BY	40-worker limit
+wiki/compute	Forge	SCALES_ON	Queue sizing
+code/compute	Queue sizing	IMPLEMENTED_BY	desired_workers
+meeting/compute	Uma	RECOMMENDED	40-worker limit
+meeting/compute	Cole	AGREED_TO	40-worker limit
+meeting/compute	Mira	PROPOSED	Queue sizing
+meeting/compute	40-worker limit	JUSTIFIED_BY	Storage load test
+adr/capacity	Storage load test	MEASURED	Write latency
+adr/capacity	Forge	LIMITED_BY	40-worker limit
+adr/capacity	Export API	LIMITED_BY	32-replica ceiling
+wiki/api_scaling	Export API	SCALES_ON	Request rate
+meeting/api_scaling	Mira	PARTICIPATED_IN	API scaling review
+meeting/api_scaling	Cole	PARTICIPATED_IN	API scaling review
+meeting/api_scaling	Eli	PARTICIPATED_IN	API scaling review
+meeting/api_scaling	API scaling review	DISCUSSED	32-replica ceiling
+meeting/api_scaling	32-replica ceiling	JUSTIFIED_BY	Connection pooling
+meeting/api_scaling	API scaling review	DISCUSSED	Request rate
+wiki/storage	Object storage	GOVERNED_BY	Archive retention
+meeting/storage	Uma	RECOMMENDED	Archive retention
+code/storage	Archive retention	IMPLEMENTED_BY	eligible_for_deletion
+wiki/upload_retries	Forge	GOVERNED_BY	Retry strategy
+wiki/upload_retries	Retry strategy	INCLUDES	Randomized delays
+wiki/upload_retries	Retry strategy	INCLUDES	Four-attempt limit
+code/upload_retries	Retry strategy	IMPLEMENTED_BY	retry_delay
+postmortem/uploads	June slowdown	AFFECTED	Object storage
+postmortem/uploads	June slowdown	DELAYED	Report delivery
+postmortem/uploads	Synchronized retries	AMPLIFIED	June slowdown
+postmortem/uploads	Mira	PROPOSED	Four-attempt limit
+postmortem/uploads	June slowdown	MOTIVATED	Retry strategy
+meeting/upload_retries	Mira	ANNOUNCED	Randomized delays
+meeting/upload_retries	Uma	IDENTIFIED	Write bottleneck
+meeting/upload_retries	Cole	DISCUSSED	40-worker limit
+meeting/upload_retries	June slowdown	MOTIVATED	Retry strategy
+meeting/upload_retries	Eli	PROPOSED	Export completion tracking
+meeting/upload_retries	Export completion tracking	TRACKS	Export completion
+meeting/upload_retries	Export completion tracking	SEPARATES_FROM	API availability
+wiki/reliability	Report delivery	MEASURED_BY	Export completion
+wiki/reliability	Export API	MEASURED_BY	API availability
+wiki/reliability	Release policy	DEPENDS_ON	API availability
+wiki/reliability	Release policy	DEPENDS_ON	Export completion
+meeting/reliability	Filter release	BLOCKED_BY	Completion budget overrun
+meeting/reliability	Completion budget overrun	AFFECTED	Export completion
+meeting/reliability	Cole	POSTPONED	Filter release
+meeting/reliability	Filter release	DISCUSSED_WITH	API availability
+meeting/authentication	Lin	IDENTIFIED	Audience mismatch
+meeting/authentication	Audience mismatch	AFFECTED	Web client
+wiki/authentication	Export API	REQUIRES	Token verification
+wiki/authorization	Download service	GOVERNED_BY	Project roles
+meeting/authorization	Priya	EXPLAINED	Project roles
